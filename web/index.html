@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#241715">
+<title>Terruá · Pasaporte del vino</title>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" aria-label="Terruá inicio">terruá<span>.</span></a>
+  <span class="chip">Solana Devnet · DEMO</span>
+</header>
+<main>
+  <section class="bottle" aria-labelledby="hero-title">
+    <div class="visual" aria-hidden="true"><div class="halo"></div><div class="body"><div class="label">TER RU Á<br><small>ORIGEN 1200</small></div></div></div>
+    <div class="hero">
+      <p class="eyebrow">PASAPORTE DIGITAL / COSECHA 2025</p>
+      <h1 id="hero-title">Origen<br><em>1.200</em></h1>
+      <p>Un lote de demostración inspirado en el vino chileno. Busca el número de una botella y revisa si su registro existe en Solana.</p>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="verify-title">
+    <p class="eyebrow">01 / COMPROBACIÓN PÚBLICA</p>
+    <h2 id="verify-title">Verificar una botella</h2>
+    <p>Escanea el QR de su etiqueta o escribe el número. No necesitas una billetera.</p>
+    <form id="verify">
+      <label for="serial">Número de botella</label>
+      <div class="row"><input id="serial" name="serial" inputmode="numeric" maxlength="4" placeholder="0401" required pattern="[0-9]{1,4}"><button>Verificar en Solana</button></div>
+    </form>
+    <div id="result" role="status" aria-live="polite"></div>
+    <p class="note">El registro prueba que el emisor registrado anotó ese número. No certifica la botella física, su contenido ni su propiedad. Un código QR puede copiarse.</p>
+  </section>
+  <details class="card" id="issuer">
+    <summary>Herramientas del emisor</summary>
+    <p>Solo la billetera autorizada puede registrar el lote, emitir o retirar una botella de demostración.</p>
+    <div class="row actions">
+      <button type="button" id="connect">Conectar Phantom</button>
+      <button type="button" id="create" disabled>Registrar lote</button>
+      <button type="button" id="issue" disabled>Emitir botella</button>
+      <button type="button" id="withdraw" disabled>Retirar botella</button>
+    </div>
+    <div id="issuer-result" role="status" aria-live="polite"></div>
+    <div id="share" hidden>
+      <img id="qr" width="180" height="180" alt="QR que abre el verificador de esta botella">
+      <p><a id="label-url">Abrir verificador</a></p>
+    </div>
+  </details>
+</main>
+<footer>Terruá · Prototipo de trazabilidad · No representa vino real ni un activo financiero.</footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
