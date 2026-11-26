@@ -121,3 +121,8 @@ footer strong{font:normal 1.4rem/1 var(--serif);color:var(--wine)}
 .passport-technical p{margin:0}
 @media(max-width:820px){.passport-head{flex-wrap:wrap}.passport-grid{gap:1.2rem}}
 @media(max-width:600px){.passport-grid{grid-template-columns:1fr}.passport-art{max-width:300px;width:100%;justify-self:center}.passport-proof{white-space:normal}.passport-head{margin-bottom:1rem}.pin{width:44px;height:44px}}
+.passport-lab{border-top:1px solid var(--line);margin-top:.1rem}
+.lab-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .85rem;margin:.65rem 0}
+.lab-actions .soft{font-size:.78rem;padding:.45rem .58rem}
+.lab-actions a{color:var(--wine);padding:.4rem 0}
+#lab-result:not(:empty){background:#f1e9dd;padding:.58rem .7rem;border-left:2px solid var(--wine)}
