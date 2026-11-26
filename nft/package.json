@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "test:core": "node qa/metaplex-core.mjs"
+    "test:core": "node qa/metaplex-core.mjs",
+    "test:production": "node qa/production-flow.mjs"
   },
   "dependencies": {
     "@metaplex-foundation/mpl-core": "1.10.0",

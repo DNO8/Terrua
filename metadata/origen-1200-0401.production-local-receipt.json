@@ -1,0 +1,199 @@
+{
+  "scope": "local-litesvm-only",
+  "contractSha256": "5ec21695d7bf8a867c7e4b666af7f5d5bc552a689616724fb0fa4dbab5df6743",
+  "coreSbfSha256": "5b4dacdae4af476d3c9d8aa6712883f559ba0e13705f9b244d96d1fd0dd56ce5",
+  "issuer": "CHFBmJ418rjJSih5WnaY2hCE9StiQjgRpQJgEsFY2EXs",
+  "sponsor": "CWgMdpfEBZqKyu4qvN3pw46VRcdHc4LcREc47rNZQhbg",
+  "roles": [
+    "2gh8hVF3BfWiRUFXdTojwatvfQrn2dNwDaCwhqmZumdg",
+    "5FtP5hUgTdWHdMECgVgJiijbGyXkVHwSgVnvabwsCPV7",
+    "7ubQeSE7xEGbiJ2WgY2yX7U2ZAggN1Lwvi6B1gdzyCrF",
+    "12ByZmkuDy7r9kfoRVLStYUoLn5uLP7dh3FR93n9pJDq"
+  ],
+  "registryProgram": "FaP9TJ9kkMwmUdQH2KcRwzacAZGAXruJsY3qBWKsAe31",
+  "bottlePda": "Ba9h192vx7ThSKPcwmo57Q6KLPpfJDeS5sj3W8BuXR91",
+  "historyPda": "AdXBA2tzw9gTLJfAyDGujhGFQiqJ9cUp3EjUsMy1QkX8",
+  "nft": "CEbTy49PKz1Sb2kpqy9xh9FLdTsDJV7eELrXE9CukK2Y",
+  "metadataSha256": "47374314d62e84774f41d0fa1e722a7f09fbc0e1398fcf27fb48a434c9bf9853",
+  "metadata": {
+    "name": "Terruá • Origen 1.200 • #0401",
+    "description": "Pasaporte coleccionable de una botella de muestra de Origen 1.200, con cuatro etapas ilustrativas de producción. No representa vino físico ni otorga propiedad o derechos de rescate.",
+    "image": "https://terrua.test/art/0401.png",
+    "external_url": "https://terrua.test/verify?b=0401",
+    "attributes": [
+      {
+        "trait_type": "Lote",
+        "value": "Origen 1.200"
+      },
+      {
+        "trait_type": "Botella",
+        "value": "0401"
+      },
+      {
+        "trait_type": "Añada",
+        "value": 2025
+      },
+      {
+        "trait_type": "Zona ilustrativa",
+        "value": "Valle del Maipo / Chile"
+      }
+    ],
+    "properties": {
+      "category": "image",
+      "files": [
+        {
+          "uri": "https://terrua.test/art/0401.png",
+          "type": "image/png"
+        }
+      ]
+    },
+    "terrua": {
+      "schema": "terrua.bottle-passport.v1",
+      "network": "local-svm",
+      "demo": true,
+      "lot": "Origen 1.200",
+      "serial": "0401",
+      "issuer": "CHFBmJ418rjJSih5WnaY2hCE9StiQjgRpQJgEsFY2EXs",
+      "registry_program": "FaP9TJ9kkMwmUdQH2KcRwzacAZGAXruJsY3qBWKsAe31",
+      "registry_pda": "Ba9h192vx7ThSKPcwmo57Q6KLPpfJDeS5sj3W8BuXR91",
+      "registry_manifest_sha256": "98f99d2d562eabef3dc79824a352fd059a2d305d7ec20be4440939ac596159df",
+      "core_asset": "CEbTy49PKz1Sb2kpqy9xh9FLdTsDJV7eELrXE9CukK2Y",
+      "production": {
+        "responsibility": "Contenido editorial de demostración; no es una certificación física.",
+        "region": "Valle del Maipo / Chile",
+        "stages": [
+          {
+            "stage": "Vendimia manual",
+            "date": "2025-03-15"
+          },
+          {
+            "stage": "Fermentación en acero",
+            "date": "2025-03-31"
+          },
+          {
+            "stage": "Crianza en barrica",
+            "date": "2025-12-10"
+          },
+          {
+            "stage": "Embotellado",
+            "date": "2026-01-15"
+          }
+        ],
+        "history": "AdXBA2tzw9gTLJfAyDGujhGFQiqJ9cUp3EjUsMy1QkX8",
+        "commitments": [
+          "338e4eae401122249602ad3e8be8b88ba63cb0fd21e322f7e4b8522e067bf03b",
+          "8e1876aeab7093eaf6096b5499b4ded211da7c00315acb565e7c8e71a2506a5f",
+          "2a769fe440246b7e3c0c5c971dfea87239b510d862577aa38b6a12e896424636",
+          "df3bc7af22731028a17fee53cf7da8519a21211bddc37647e67f27332879c7e4"
+        ],
+        "aggregate_sha256": "ecaad9451bb40835aaa8baa8c5dfb822ee097da86911e77efe012c6f1de4047b",
+        "role_wallets": [
+          "2gh8hVF3BfWiRUFXdTojwatvfQrn2dNwDaCwhqmZumdg",
+          "5FtP5hUgTdWHdMECgVgJiijbGyXkVHwSgVnvabwsCPV7",
+          "7ubQeSE7xEGbiJ2WgY2yX7U2ZAggN1Lwvi6B1gdzyCrF",
+          "12ByZmkuDy7r9kfoRVLStYUoLn5uLP7dh3FR93n9pJDq"
+        ],
+        "auth": "terrua-stage-signatures-v1"
+      }
+    }
+  },
+  "productionStatus": "4/4",
+  "stages": [
+    {
+      "signature": "2RcaPs8G6aiukdYa6F4KsN5ZxNLgogkvUTT8VvWGgmeqVtXTZAJxw6MkcS9wHgpzqEjweNvbA5ibDLrk5n8LyUWN",
+      "accepted": true,
+      "bytes": 476,
+      "computeUnits": 7593,
+      "stage": "Vendimia manual",
+      "date": "2025-03-15",
+      "commitment": "338e4eae401122249602ad3e8be8b88ba63cb0fd21e322f7e4b8522e067bf03b",
+      "actor": "2gh8hVF3BfWiRUFXdTojwatvfQrn2dNwDaCwhqmZumdg"
+    },
+    {
+      "signature": "4gU791XbjGMp1GKvF2J89qzn7zkoo5itGC85s93f1UTQs4FGzmVhtR9d2ZD6BUHRtBRskmq1BET9Gb1NRUjJHroZ",
+      "accepted": true,
+      "bytes": 476,
+      "computeUnits": 7593,
+      "stage": "Fermentación en acero",
+      "date": "2025-03-31",
+      "commitment": "8e1876aeab7093eaf6096b5499b4ded211da7c00315acb565e7c8e71a2506a5f",
+      "actor": "5FtP5hUgTdWHdMECgVgJiijbGyXkVHwSgVnvabwsCPV7"
+    },
+    {
+      "signature": "35vkw4G9KSeKF2mxRZSaTwD6uysKEejBJUZoUMutPiAs8MSAnktDF7cDnwtYFibxcCqhC7mx4E7j3A9Yx5mMWt5i",
+      "accepted": true,
+      "bytes": 476,
+      "computeUnits": 7593,
+      "stage": "Crianza en barrica",
+      "date": "2025-12-10",
+      "commitment": "2a769fe440246b7e3c0c5c971dfea87239b510d862577aa38b6a12e896424636",
+      "actor": "7ubQeSE7xEGbiJ2WgY2yX7U2ZAggN1Lwvi6B1gdzyCrF"
+    },
+    {
+      "signature": "2nS5RaDZEnqcFLNUAGwtVMXj3fXoxaxeT7ZCXk2K44pS6tRJS5bqE8dL246J1Zscqts5nHpPiRvRraF8eEQ9iZ3J",
+      "accepted": true,
+      "bytes": 901,
+      "computeUnits": 30063,
+      "stage": "Embotellado",
+      "date": "2026-01-15",
+      "commitment": "df3bc7af22731028a17fee53cf7da8519a21211bddc37647e67f27332879c7e4",
+      "actor": "12ByZmkuDy7r9kfoRVLStYUoLn5uLP7dh3FR93n9pJDq"
+    }
+  ],
+  "checks": {
+    "duplicateRoles": {
+      "signature": "BHR2F5F97ZX1MyLvSmgc6FW1q4mWtGcYh7UwJxYVrtFeS3PgxFEUWFj45kiHJGXrPMijMAJG19fV9iLNro2GyUf",
+      "accepted": false,
+      "bytes": 573,
+      "computeUnits": 4642
+    },
+    "roleInit": {
+      "signature": "2Vtsy3z67bfDXFmvEVNy11GQcekm4YkTncqhJNfEDiugPczhWh2rL6YGBenEoJxPFyKNFoYbnbJ9KtnFTpQu4J8q",
+      "accepted": true,
+      "bytes": 573,
+      "computeUnits": 10536
+    },
+    "alreadyConfigured": {
+      "signature": "2sqRta6RCkUVBHAkj59isjUteWQyUxgZDoGghT97fSyr9KREnJ9WMoC762Z6ty9TpaqfWQ3fSo7YvHXgJCi5DKC2",
+      "accepted": false,
+      "bytes": 573,
+      "computeUnits": 7786
+    },
+    "outOfOrder": {
+      "signature": "3Q4uXwdxqipMtVnkBEXimFv12skWjfjeoo1jEi6fFjzahasVpnLFWf9KU4vGJQbSC75ddHDpMPWN7juW9bgZim3Y",
+      "accepted": false,
+      "bytes": 476,
+      "computeUnits": 7594
+    },
+    "duplicate": {
+      "signature": "LMfdupPUTMPAPohLCoBLRsRrfyxsrKgkzSeqTTMh1Sfmqng4Aqx1vdb6gdnCZ1Qj9Wswv3exy7b81AV7hp7r2eM",
+      "accepted": false,
+      "bytes": 476,
+      "computeUnits": 7594
+    },
+    "unauthorized": {
+      "signature": "4zVsQHnfz6Bf9Kah6vHWqYeGegZe1jAPv8aYWfntGAQxe8wymMgeTtGYhV7QGQwLy6EGuK41duSWdPtTmUGVGKFP",
+      "accepted": false,
+      "bytes": 476,
+      "computeUnits": 7578
+    },
+    "sponsorNotARole": {
+      "signature": "2oarhfL9ZsmH6UEh6uwKHiiRSeh2QeXBBmGPeqcc6Gp6AbRGPYRqC3pVcwX3nrMYvyQjh37XrxPPvtWYkBvQqV5X",
+      "accepted": false,
+      "bytes": 380,
+      "computeUnits": 7576
+    },
+    "missingMint": {
+      "signature": "VFk1pzhyZrCmRK8rzwei6a1vB5aeJuhMzdRtet6CPDHFzUumutaN77hdoNzQaw7gSTEoYxyRKtxJjPsVDXmsBi2",
+      "accepted": false,
+      "bytes": 574,
+      "computeUnits": 9061
+    },
+    "coreFailureRolledBack": {
+      "signature": "3iq2LiLfzLFg79bZFqY6Xx4NqT6YKAAvgKdCBdDcFyKnNoALEcpMkeX1VBfbTPkAuqGzFX5HkvpbiT5uKRukpF3P",
+      "accepted": false,
+      "bytes": 901,
+      "computeUnits": 17832
+    }
+  }
+}
