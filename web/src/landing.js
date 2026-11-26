@@ -74,3 +74,59 @@ modelButton.addEventListener('click',()=>{
   modelButton.textContent=opening?'Volver al esquema':'Iniciar demo 3D'
   modelButton.setAttribute('aria-expanded',String(opening))
 })
+
+const stages=byId('nft-stages')
+const stageDetail=byId('nft-stage-detail')
+const dateFormat=new Intl.DateTimeFormat('es-CL',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'})
+let nftButtons=[]
+function showProduction(entry,index){
+  nftButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+  const title=document.createElement('strong'), text=document.createElement('p')
+  title.textContent=`${String(index+1).padStart(2,'0')} / ${entry.title}`
+  text.textContent=entry.description
+  stageDetail.replaceChildren(title,text)
+}
+async function production(){
+  try{
+    const response=await fetch('/nft/0401.json',{credentials:'same-origin'})
+    if(!response.ok)throw new Error()
+    const metadata=await response.json(), data=metadata?.terrua
+    if(data?.schema!=='terrua.bottle-passport.v1'||data.demo!==true||data.serial!=='0401'
+       ||!Array.isArray(data.production)||data.production.length!==4
+       ||data.production.some(x=>typeof x.title!=='string'||typeof x.description!=='string'
+          ||!/^\d{4}-\d{2}-\d{2}$/.test(x.date)))throw new Error()
+    nftButtons=data.production.map((entry,index)=>{
+      const li=document.createElement('li'), b=document.createElement('button'), number=document.createElement('span')
+      const time=document.createElement('time'), label=document.createElement('strong')
+      b.type='button';b.setAttribute('aria-pressed','false')
+      time.dateTime=entry.date;time.textContent=dateFormat.format(new Date(entry.date+'T00:00:00Z'))
+      number.textContent=String(index+1).padStart(2,'0');number.className='stage-number'
+      label.textContent=entry.title;b.append(number,label,time);li.append(b);stages.append(li)
+      b.addEventListener('click',()=>showProduction(entry,index))
+      return b
+    })
+    showProduction(data.production[0],0)
+  }catch{
+    stages.replaceChildren()
+    stageDetail.textContent='No pudimos cargar la bitácora de muestra. El verificador sigue disponible.'
+  }
+}
+byId('nft-verify').addEventListener('click',()=>byId('example').click())
+production()
+
+byId('verify-lab').addEventListener('click',async event=>{
+  const button=event.currentTarget, status=byId('lab-result')
+  button.disabled=true
+  status.textContent='Comparando el archivo archivado…'
+  try{
+    const [file,record]=await Promise.all(['/nft/lab/metadata.json','/nft/lab/receipt.json'].map(path=>fetch(path,{credentials:'same-origin'})))
+    if(!file.ok||!record.ok)throw new Error()
+    const [raw,receipt]=await Promise.all([file.arrayBuffer(),record.json()])
+    const metadata=JSON.parse(new TextDecoder().decode(raw))
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),v=>v.toString(16).padStart(2,'0')).join('')
+    if(receipt.scope!=='local-litesvm-only'||!receipt.mint?.accepted||metadata.terrua?.core_asset!==receipt.asset
+       || metadata.terrua?.registry_pda!==receipt.bottlePda || hash!==receipt.metadataSha256)throw new Error()
+    status.textContent=`Coincide con el recibo de laboratorio (SHA-256 ${hash.slice(0,12)}…). No valida una emisión en Devnet.`
+  }catch{status.textContent='No pudimos comprobar el archivo local. No se mostrará como verificado.'}
+  finally{button.disabled=false}
+})
