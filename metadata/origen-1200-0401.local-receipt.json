@@ -1,0 +1,64 @@
+{
+  "scope": "local-litesvm-only",
+  "coreProgram": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d",
+  "coreProgramVersion": "0.15.3",
+  "coreSbfSha256": "5b4dacdae4af476d3c9d8aa6712883f559ba0e13705f9b244d96d1fd0dd56ce5",
+  "registryProgram": "9nve4CZv4FWj6ZJ36QsFrHxrhdkzJwSAsp972pQzWZUk",
+  "registrySbfSha256": "faf43003fcf8cc2efe4dc7f96884c7dd3c4ccf0b5ee4d25586c13e3dd46d70c3",
+  "asset": "HncyfFf7TUf8DgMoeXL6fCB5yaRf5fKstoWWZho6dyuE",
+  "issuer": "8U2yVWnwzDraHiUf5L9jXoJmVq9pHt6QBmBZBhxp2x4u",
+  "owner": "8U2yVWnwzDraHiUf5L9jXoJmVq9pHt6QBmBZBhxp2x4u",
+  "bottlePda": "dpLVpnWWbHgTRRQUeysxytpiGJb3NgFK16yghJVRKY7",
+  "metadataSha256": "65a0e2e2d5c7907bdee2705aea0c5e0002f6081ddc1df7f233c0cb73dabe2a45",
+  "immutableMetadata": true,
+  "royalties": false,
+  "mint": {
+    "signature": "3MvhacB1pnCuG2vyDTN1ASDcWrnkR7rwZBs48aNS8ygBR4TTkPiNhGJqZ4WrnKs9Vcm22ytMUU9FNuFxWu7KTQFr",
+    "accepted": true,
+    "logs": [
+      "Program CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d invoke [1]",
+      "Program log: Instruction: CreateV2",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program log: programs/mpl-core/src/state/asset.rs:155:Approve",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d consumed 25261 of 200000 compute units",
+      "Program CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d success"
+    ],
+    "computeUnits": 25261
+  },
+  "immutableRejected": {
+    "signature": "cZmLjBXtD1LkcoDfZSCHy2Z2B7GNAMiJqHvqoGW3CBtaN5soiHV5uTfCxJbU1LTC7w9EegxsieQakwVgtez1rvv",
+    "accepted": false,
+    "logs": [
+      "Program CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d invoke [1]",
+      "Program log: Instruction: UpdateV2",
+      "Program log: programs/mpl-core/src/state/asset.rs:265:Approve",
+      "Program log: programs/mpl-core/src/plugins/internal/authority_managed/immutable_metadata.rs:29:Reject",
+      "Program log: programs/mpl-core/src/plugins/lifecycle.rs:739:Reject",
+      "Program log: Error: Custom program error: 0x9",
+      "Program CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d consumed 6703 of 200000 compute units",
+      "Program CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d failed: custom program error: 0x9"
+    ],
+    "computeUnits": 6703
+  },
+  "cloneAcceptedByCore": true,
+  "unauthorizedBindingRejected": true,
+  "retire": {
+    "signature": "4GsiEYgb2CMfgoBWMHW6nQkShJ7qxPNAcYbCL7ekKkaVZK2qm1SxQDWd5RBL2hMzMDNKu394U7eD8gUP7LniQ112",
+    "accepted": true,
+    "logs": [
+      "Program 9nve4CZv4FWj6ZJ36QsFrHxrhdkzJwSAsp972pQzWZUk invoke [1]",
+      "Program 9nve4CZv4FWj6ZJ36QsFrHxrhdkzJwSAsp972pQzWZUk consumed 6885 of 200000 compute units",
+      "Program 9nve4CZv4FWj6ZJ36QsFrHxrhdkzJwSAsp972pQzWZUk success"
+    ],
+    "computeUnits": 6885
+  },
+  "statusBefore": "issued",
+  "statusAfter": "withdrawn"
+}

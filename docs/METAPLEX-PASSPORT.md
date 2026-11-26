@@ -1,0 +1,16 @@
+# Terruá 0401 · Metaplex Core passport test
+
+A wallet-readable one-of-one collectible can point to the Terruá account for bottle 0401 in Origen 1.200. The Rust PDA stays authoritative for status; minting a Core asset never reenables a withdrawn passport. This demo is not a sale, a claim on physical wine or a transfer of title. Original issuance places ownership with the synthetic issuer; transferability is not restricted via a freeze plugin by this prototype.
+
+## What exists
+
+- `metadata/origen-1200-0401.example.json` demonstrates the exact byte-level JSON layout to publish later, not a public URI. Wallet-standard fields include `name`, `description`, `image`, `external_url`, `attributes` and MIME-typed `properties.files`. The Terruá extension contains the four illustrative steps, network, expected issuer, registry program and derived PDA, manifest digest, serial and asset ID.
+- Asset creation uses official Metaplex Core / Umi, no sale and no royalties. URI and name are made immutable at Core via ImmutableMetadata. The URL should host exactly the signed bytes and an original or licensed raster image. Changing bytes behind the same URL is detected, but this does not pin the remote visual media bytes.
+- Core Attributes stores SHA-256 and a detached Ed25519 signature from the registry issuer. It signs domain-separated bytes including Core asset ID, metadata URI, network, canonical PDA, manifest hash and metadata hash. Every verifier must check the configured issuer/key, not trust an issuer supplied by arbitrary JSON. A stranger can mint a visually identical Core asset or set its claimed authorities; they cannot reuse the detached signature to produce a valid binding to their distinct asset. This is authorization of an asset identity, not a global one-mint-per-bottle rule; an issuer who signs twice could still authorize two distinct assets unless the registry adds a unique reverse mapping later.
+- Hosting is not required for local QA. The URLs in this fixture are reserved `.test`; Devnet config rejects them. A public release requires an authorized static host, actual published URLs, a Devnet mint/receipt and the same trusted consumer verification. No real seller, wine inventory, physical authenticity or certification is represented.
+
+## Reproduce the local mint
+
+With Agave 4.3.2 and Node 24, run `cargo build-sbf -- --locked` at repo root and `npm ci` in both `web` and `nft`. Download the **official** `mpl_core_program.so` asset from the [Metaplex Core 0.15.3 release](https://github.com/metaplex-foundation/mpl-core/releases/tag/release%2Fcore%400.15.3), pass the local file path to `npm --prefix nft run test:core -- /path/to/mpl_core_program.so`. The script checks SHA-256 `5b4dacdae4af476d3c9d8aa6712883f559ba0e13705f9b244d96d1fd0dd56ce5` before loading. Run `npm --prefix nft test` for schema tests.
+
+The runtime uses ephemeral signers, real Solana wire-format signatures and both exact SBF programs, with network RPC explicitly disabled. The end-to-end test registers a lot, issues 0401, mints and reads a Core asset, validates the detached signature and hash, rejects a forged binding and an immutable-field mutation, and retires the PDA while the collectible remains readable. There is no public Explorer link or Phantom readback for this local execution.
