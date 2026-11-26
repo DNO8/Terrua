@@ -74,3 +74,42 @@ modelButton.addEventListener('click',()=>{
   modelButton.textContent=opening?'Volver al esquema':'Iniciar demo 3D'
   modelButton.setAttribute('aria-expanded',String(opening))
 })
+
+const stages=byId('nft-stages')
+const stageDetail=byId('nft-stage-detail')
+const dateFormat=new Intl.DateTimeFormat('es-CL',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'})
+let nftButtons=[]
+function showProduction(entry,index){
+  nftButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+  const title=document.createElement('strong'), text=document.createElement('p')
+  title.textContent=`${String(index+1).padStart(2,'0')} / ${entry.title}`
+  text.textContent=entry.description
+  stageDetail.replaceChildren(title,text)
+}
+async function production(){
+  try{
+    const response=await fetch('/nft/0401.json',{credentials:'same-origin'})
+    if(!response.ok)throw new Error()
+    const metadata=await response.json(), data=metadata?.terrua
+    if(data?.schema!=='terrua.bottle-passport.v1'||data.demo!==true||data.serial!=='0401'
+       ||!Array.isArray(data.production)||data.production.length!==4
+       ||data.production.some(x=>typeof x.title!=='string'||typeof x.description!=='string'
+          ||!/^\d{4}-\d{2}-\d{2}$/.test(x.date)))throw new Error()
+    nftButtons=data.production.map((entry,index)=>{
+      const li=document.createElement('li'), b=document.createElement('button'), number=document.createElement('span')
+      const time=document.createElement('time'), label=document.createElement('strong')
+      b.type='button';b.setAttribute('aria-pressed','false')
+      time.dateTime=entry.date;time.textContent=dateFormat.format(new Date(entry.date+'T00:00:00Z'))
+      number.textContent=String(index+1).padStart(2,'0');number.className='stage-number'
+      label.textContent=entry.title;b.append(number,label,time);li.append(b);stages.append(li)
+      b.addEventListener('click',()=>showProduction(entry,index))
+      return b
+    })
+    showProduction(data.production[0],0)
+  }catch{
+    stages.replaceChildren()
+    stageDetail.textContent='No pudimos cargar la bitácora de muestra. El verificador sigue disponible.'
+  }
+}
+byId('nft-verify').addEventListener('click',()=>byId('example').click())
+production()
