@@ -86,7 +86,7 @@
         <h2 id="passport-title">La historia de la <em>0401.</em></h2>
         <p>Una ficha digital reconocible por una billetera. El registro de Terruá sigue siendo la referencia para comprobar si la botella existe o fue retirada.</p>
       </div>
-      <span class="passport-proof" id="nft-status">MUESTRA · SIN EMISIÓN EN DEVNET</span>
+      <span class="passport-proof" id="nft-status">ACUÑADO EN LABORATORIO · NO DEVNET</span>
     </header>
     <div class="passport-grid">
       <figure class="passport-art">
@@ -101,6 +101,16 @@
         <div class="nft-stage-detail" id="nft-stage-detail" aria-live="polite"></div>
         <div class="passport-actions"><a href="#verificar" class="primary" id="nft-verify">Comprobar botella 0401 <span aria-hidden="true">↗</span></a><a href="/nft/0401.json" id="nft-json" class="quiet">Ver metadata JSON</a></div>
         <details class="passport-technical"><summary>¿Qué se guarda en Solana?</summary><p>El NFT enlaza a la metadata; el piloto valida esa ficha con una huella SHA-256 y la vincula al registro único de la botella. La bitácora queda fuera de la cadena.</p></details>
+        <details class="passport-technical passport-lab">
+          <summary>Prueba local de acuñación</summary>
+          <p>Un entorno Solana local ejecutó Metaplex Core y creó un NFT para la 0401. No aparece en un explorador público. La ficha de arriba presenta el diseño de muestra.</p>
+          <div class="lab-actions">
+            <button type="button" class="soft" id="verify-lab">Comparar la huella del JSON</button>
+            <a href="/nft/lab/receipt.json">Recibo local</a>
+            <a href="/nft/lab/metadata.json">JSON de laboratorio</a>
+          </div>
+          <p id="lab-result" role="status" aria-live="polite"></p>
+        </details>
       </div>
     </div>
   </section>
