@@ -1,0 +1,8 @@
+# Terruá: visor y recibos de la botella 0401
+
+`npm ci && npm test && npm run build` genera el sitio estático en `dist/`.
+
+- En navegadores con WebGL2, el visor carga un GLB local con Three.js y dibuja serie 0401, QR de verificación y un marcador exterior de la cápsula. El GLB de referencia (~39 KB) se genera con `python scripts/generate-reference-bottle.py`. Es un modelo original de Terruá, no una copia del modelo de Sketchfab. Si WebGL2 no está disponible, la botella interactiva Canvas 2D y el esquema permiten continuar. El QR apunta al verificador del mismo origen; no contiene un código oculto.
+- Para usar el modelo exacto, coloca un GLB autónomo obtenido con autorización en `public/models/sketchfab-wine-bottle.glb`, conserva la atribución y vuelve a compilar. Antes de publicar, comprueba orientación y colocación en escritorio y móvil. El repositorio no incluye ese archivo.
+- El recorrido presenta cuatro recibos locales de laboratorio, con un firmante distinto por rol; el último incluye embotellado y acuñación juntos. El comparador SHA-256 usa los bytes exactos de la metadata del laboratorio. No son transacciones públicas en Devnet y no tienen enlaces de explorador.
+- El panel de Devnet está oculto por defecto. Solo se habilita explícitamente con `VITE_TERRUA_PRODUCTION_API=/api/production` y `VITE_TERRUA_PRODUCTION_HISTORY=<PDA de historial de la 0401 en Devnet>`, en el mismo origen HTTPS de un backend ya verificado. La invitación es manual, viaja en el encabezado de autorización y no va en el bundle ni se escribe al almacenamiento del navegador. El panel no debe habilitarse en una compilación que solo sirve archivos.

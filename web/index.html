@@ -23,9 +23,9 @@
       <div class="edition"><div><small>LOTE DE DEMOSTRACIÓN</small><strong>Origen 1.200</strong></div><div><small>IDENTIFICADOR DE EJEMPLO</small><strong>Botella <span>0401</span></strong></div></div>
     </div>
     <figure class="stage" id="botella" aria-labelledby="stage-title">
-      <div class="stage-top"><span id="stage-title">01 / LA BOTELLA</span><span>ORIGEN &nbsp;·&nbsp; MUESTRA</span></div>
+      <div class="stage-top"><span id="stage-title">LA BOTELLA · VISTA 3D</span><span>ORIGEN &nbsp;·&nbsp; MUESTRA</span></div>
       <div class="stage-image">
-        <svg id="bottle-diagram" viewBox="0 0 340 480" aria-label="Ilustración de una botella con sello, serie y QR" role="img">
+        <svg hidden id="bottle-diagram" viewBox="0 0 340 480" aria-label="Ilustración de una botella con sello, serie y QR" role="img">
           <defs>
             <linearGradient id="glass"><stop stop-color="#170e14"/><stop offset=".15" stop-color="#40212d"/><stop offset=".32" stop-color="#6f3044"/><stop offset=".48" stop-color="#371826"/><stop offset=".83" stop-color="#200f19"/><stop offset="1" stop-color="#0c080d"/></linearGradient>
             <linearGradient id="foil"><stop stop-color="#351020"/><stop offset=".45" stop-color="#ab5969"/><stop offset="1" stop-color="#361624"/></linearGradient>
@@ -46,32 +46,52 @@
             <path d="M203 83H250l20-22h41"/><path d="M163 331h-44l-19-20H39"/><path d="M207 368h64l17 19h26"/>
           </g>
         </svg>
-        <div class="hotspots" role="group" aria-label="Partes de la botella">
+        <div class="hotspots" hidden role="group" aria-label="Partes de la botella">
           <button class="pin pin-a" type="button" data-part="sello" aria-pressed="false" aria-label="1. Sello">01</button>
           <button class="pin pin-b" type="button" data-part="qr" aria-pressed="true" aria-label="2. Etiqueta QR">02</button>
           <button class="pin pin-c" type="button" data-part="serie" aria-pressed="false" aria-label="3. Número de serie">03</button>
         </div>
         <div id="viewer" hidden></div>
-        <aside class="viewer-layer" id="viewer-layer" hidden aria-live="polite">
+        <div id="local-viewer" hidden>
+          <canvas id="local-bottle" tabindex="0" width="340" height="400" aria-label="Botella Terruá 3D de referencia. Gira con las flechas izquierda y derecha o arrastrando." role="img"></canvas>
+          <div class="rotation-controls" role="group" aria-label="Girar botella de referencia">
+            <button type="button" class="outline" id="rotate-left">Girar a la izquierda</button>
+            <button type="button" class="outline" id="rotate-right">Girar a la derecha</button>
+          </div>
+        </div>
+        <aside class="viewer-layer" id="viewer-layer" aria-live="polite">
           <span id="viewer-layer-kicker">PASO 1 / 3 · PROPUESTA</span>
           <strong id="viewer-layer-title">Origen 1.200</strong>
           <span id="viewer-layer-detail">Lote vinculado al emisor</span>
         </aside>
       </div>
       <figcaption class="stage-caption">
-        <div class="part-info" aria-live="polite"><strong id="part-title">02 / Etiqueta QR</strong><p id="part-text">Abre el verificador sin billetera. El QR es un enlace al registro, no una prueba de autenticidad física.</p></div>
-        <button id="show-model" class="outline" type="button" aria-expanded="false" aria-controls="viewer">Iniciar demo 3D</button>
+        <div class="part-info" aria-live="polite"><strong id="part-title">01 / Registrar el lote</strong><p id="part-text">La viña prepara el lote y fija una huella digital de sus datos en el programa de Solana.</p></div>
+        <button id="show-model" class="outline" type="button" aria-pressed="false" aria-controls="viewer bottle-diagram local-viewer">Ver esquema de etiqueta</button>
       </figcaption>
-      <div class="demo-runner" id="demo-runner" hidden>
+      <div class="native-parts" id="native-parts" role="group" aria-label="Caras de la botella" hidden>
+        <button type="button" id="native-front" class="outline">Frente · 0401</button>
+        <button type="button" id="native-back" class="outline">Dorso · QR</button>
+        <button type="button" id="native-seal" class="outline">Sello de la cápsula</button>
+      </div>
+      <details class="model-code" id="model-code">
+        <summary>Ver QR y cómo comprobar el sello</summary>
+        <p>El QR lleva al verificador de la 0401. Si esta vista es privada, quien lo escanee tendrá que iniciar sesión.</p>
+        <img id="bottle-verify-qr" width="180" height="180" alt="QR de acceso al verificador de la botella 0401">
+        <p><a id="bottle-verify-link" href="?b=0401#verificar">Abrir el verificador de la botella 0401</a></p>
+        <p>En una botella real, el código de comprobación estaría oculto bajo la cápsula y se revisaría después de abrirla. El QR no lo contiene. Esta demo no incluye ni valida un código secreto.</p>
+      </details>
+      <p class="viewer-help"><span id="viewer-instructions">Arrastra para girar la botella. También puedes pasar al esquema.</span> <a href="https://sketchfab.com/3d-models/wine-bottle-792dbf6bfa35449ea6b5b8dc6c090825" target="_blank" rel="noopener noreferrer">Abrir modelo en Sketchfab.</a></p>
+      <div class="demo-runner" id="demo-runner">
         <ol aria-label="Pasos del pasaporte">
           <li><button type="button" data-demo-step="0" aria-current="step"><span>01</span>Registrar lote</button></li>
           <li><button type="button" data-demo-step="1"><span>02</span>Identificar botella</button></li>
           <li><button type="button" data-demo-step="2"><span>03</span>Verificar</button></li>
         </ol>
-        <p class="demo-disclaimer">Vista ilustrativa. Los pasos no firman ni guardan transacciones.</p>
+        <p class="demo-disclaimer">Los pasos muestran dónde se aplican la serie, el QR y el sello. Los marcadores son ilustrativos. Aquí no se firma ninguna transacción.</p>
         <button type="button" id="demo-next" class="outline">Siguiente: identificar botella</button>
       </div>
-      <p class="credit">Modelo 3D: <a href="https://sketchfab.com/3d-models/wine-bottle-792dbf6bfa35449ea6b5b8dc6c090825" target="_blank" rel="noopener noreferrer">Wine Bottle</a> de <a href="https://sketchfab.com/foon." target="_blank" rel="noopener noreferrer">Sean Thomas</a>, Sketchfab, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
+      <p class="credit">Modelo elegido en Sketchfab: <a href="https://sketchfab.com/3d-models/wine-bottle-792dbf6bfa35449ea6b5b8dc6c090825" target="_blank" rel="noopener noreferrer">Wine Bottle</a> de <a href="https://sketchfab.com/foon." target="_blank" rel="noopener noreferrer">Sean Thomas</a>, Sketchfab, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
     </figure>
   </section>
   <section class="flow" aria-label="De la viña a la botella">
@@ -84,9 +104,9 @@
       <div>
         <p class="eyebrow"><span></span> PASAPORTE NFT · EXPERIMENTO METAPLEX CORE</p>
         <h2 id="passport-title">La historia de la <em>0401.</em></h2>
-        <p>Una ficha digital reconocible por una billetera. El registro de Terruá sigue siendo la referencia para comprobar si la botella existe o fue retirada.</p>
+        <p>Un pasaporte digital para una botella concreta, emitido como NFT con el estándar Metaplex Core. Terruá vincula el NFT con la botella 0401 y lleva el estado del registro: emitido o retirado. Tener el NFT no acredita ser dueño de la botella física.</p>
       </div>
-      <span class="passport-proof" id="nft-status">ACUÑADO EN LABORATORIO · NO DEVNET</span>
+      <span class="passport-proof" id="nft-status">4 TRANSACCIONES EN LABORATORIO · NO DEVNET</span>
     </header>
     <div class="passport-grid">
       <figure class="passport-art">
@@ -95,23 +115,45 @@
       </figure>
       <div class="passport-content">
         <div class="passport-facts"><div><small>ORIGEN DE MUESTRA</small><strong>Valle del Maipo</strong></div><div><small>COSECHA</small><strong>2025</strong></div></div>
-        <h3>Bitácora de producción</h3>
-        <p class="passport-muted">Datos ficticios declarados por un emisor de prueba. El NFT no certifica el vino ni su propiedad.</p>
+        <h3>De la vendimia a la emisión</h3>
+        <p class="passport-muted">La metadata es la ficha que describe la botella: de qué lote viene, cuándo se produjo y qué etapas declara la viña. Así, quien escanea el QR puede consultar la misma ficha y comprobar si fue alterada. Los datos de esta demo son ficticios.</p>
+        <p class="passport-muted">Así funciona el demo de laboratorio: cada uno de los cuatro roles firma con una billetera de prueba distinta. El rol de embotellado registra la última etapa y autoriza la emisión del NFT en una sola transacción. El pasaporte enlaza el historial completo de la 0401.</p>
         <ol id="nft-stages" class="nft-stages" aria-label="Etapas de producción"></ol>
         <div class="nft-stage-detail" id="nft-stage-detail" aria-live="polite"></div>
-        <div class="passport-actions"><a href="#verificar" class="primary" id="nft-verify">Comprobar botella 0401 <span aria-hidden="true">↗</span></a><a href="/nft/0401.json" id="nft-json" class="quiet">Ver metadata JSON</a></div>
-        <details class="passport-technical"><summary>¿Qué se guarda en Solana?</summary><p>El NFT enlaza a la metadata; el piloto valida esa ficha con una huella SHA-256 y la vincula al registro único de la botella. La bitácora queda fuera de la cadena.</p></details>
+        <p class="demo-network-state"><strong>Sin publicar en Devnet.</strong> Las cuatro transacciones se ejecutaron en un entorno Solana local. Selecciona una etapa para consultar la billetera del rol y la firma de laboratorio.</p>
+        <div class="passport-actions"><a href="#verificar" class="primary" id="nft-verify">Comprobar botella 0401</a><a href="/nft/0401.json" id="nft-json" class="quiet">Ver metadata JSON</a></div>
+        <details class="passport-technical" open><summary>¿Quién responde por lo declarado?</summary><p>Cada billetera autorizada identifica el rol que dejó constancia de su etapa, no la persona que hizo la tarea ni la veracidad del dato. Las cuatro billeteras de laboratorio tienen direcciones distintas; ninguna representa una identidad real. Nombres, firmas personales y respaldos de una viña quedarían fuera del registro público.</p></details>
+        <details class="passport-technical"><summary>¿Qué queda en Solana y qué aporta Metaplex?</summary><p>La emisión prueba quién autorizó el registro y vincula el NFT al identificador de la botella. Se publica el enlace a la ficha y su huella SHA-256; la bitácora queda fuera de la cadena. Metaplex Core aporta un formato que otras herramientas compatibles pueden leer. Terruá aporta la verificación de lote, serie, emisor, huella y retiro. La huella permite comprobar integridad, no la autenticidad física del vino.</p></details>
         <details class="passport-technical passport-lab">
-          <summary>Prueba local de acuñación</summary>
-          <p>Un entorno Solana local ejecutó Metaplex Core y creó un NFT para la 0401. No aparece en un explorador público. La ficha de arriba presenta el diseño de muestra.</p>
+          <summary>Comprobar la prueba de laboratorio</summary>
+          <p>Un entorno Solana local aceptó cuatro transacciones firmadas por cuatro roles autorizados. En la última, el registro de embotellado y la creación del NFT con Metaplex Core se confirmaron juntos. No aparecen en un explorador público. El JSON de laboratorio es el que se vinculó al NFT; la ficha visual de arriba es ilustrativa.</p>
           <div class="lab-actions">
             <button type="button" class="soft" id="verify-lab">Comparar la huella del JSON</button>
-            <a href="/nft/lab/receipt.json">Recibo local</a>
-            <a href="/nft/lab/metadata.json">JSON de laboratorio</a>
+            <a href="/nft/lab/production-receipt.json">Recibo local</a>
+            <a href="/nft/lab/production-metadata.json">JSON de laboratorio</a>
           </div>
           <p id="lab-result" role="status" aria-live="polite"></p>
         </details>
       </div>
+    </div>
+  </section>
+  <section class="card production-live" id="production-devnet" hidden aria-labelledby="production-devnet-title">
+    <p class="eyebrow"><span></span> ENSAYO PRIVADO · SOLANA DEVNET</p>
+    <h2 id="production-devnet-title">Firmar la producción de la 0401</h2>
+    <p>El servicio firma cada paso con la billetera de prueba del rol y paga en SOL de prueba. No necesitas conectar tu billetera.</p>
+    <form autocomplete="off">
+      <label for="production-invite">Invitación privada</label>
+      <div class="row">
+        <input id="production-invite" type="password" autocomplete="off" required minlength="64" maxlength="64" spellcheck="false">
+        <button>Consultar estado</button>
+      </div>
+    </form>
+    <p role="status" aria-live="polite"></p>
+    <ol aria-label="Estado de las etapas en Devnet"></ol>
+    <div class="row actions">
+      <button type="button" data-advance hidden>Firmar etapa</button>
+      <button type="button" data-refresh class="soft" hidden>Comprobar estado</button>
+      <button type="button" data-close class="soft" hidden>Cerrar sesión</button>
     </div>
   </section>
   <section class="card" id="verificar" aria-labelledby="verify-title">
