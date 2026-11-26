@@ -81,3 +81,12 @@ footer strong{font:normal 1.4rem/1 var(--serif);color:var(--wine)}
   .actions button{flex:1 1 auto}
   .row input{width:5.4rem}.card button:not(.soft){padding-inline:.8rem}
 }
+.viewer-layer{pointer-events:none;position:absolute;inset:auto .45rem 3.1rem .5rem;max-width:max-content;display:grid;gap:.20rem;background:#201422ee;color:#f8e4cd;border:1px solid #d2aa9a93;box-shadow:0 4px 14px #120c15aa;border-radius:.35rem;padding:.55rem .7rem;font-size:.72rem}
+.viewer-layer strong{font:normal 1.07rem/1.1 var(--serif)}
+#viewer-layer-kicker{font-size:.55rem;font-weight:750;letter-spacing:.10em;color:#f7c9a6}
+.demo-runner{padding:.65rem 0 .8rem}
+.demo-runner ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;list-style:none;padding:0;margin:0}
+.demo-runner ol button{font-size:.69rem;color:#f5dcc9;width:100%;height:100%;min-height:46px;text-align:left;line-height:1.25;background:#512e44;border:1px solid #93677a;border-radius:.35rem;padding:.38rem .45rem;cursor:pointer}
+.demo-runner ol button span{display:block;font-size:.59rem;margin-bottom:.19rem;letter-spacing:.1em}
+.demo-runner ol button[aria-current=step]{background:#f0d5bd;border-color:#f0d5bd;color:#392134}
+.demo-disclaimer{margin:.58rem 0;font-size:.70rem;color:#efd1c5}
