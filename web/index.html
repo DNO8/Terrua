@@ -10,7 +10,7 @@
 <body>
 <header class="top">
   <a class="brand" href="./" aria-label="Terruá inicio">Terruá<span>∙</span></a>
-  <nav aria-label="Secciones"><a href="#botella">La botella</a><a href="#verificar">Verificador</a></nav>
+  <nav aria-label="Secciones"><a href="#botella">La botella</a><a href="#pasaporte">Pasaporte NFT</a><a href="#verificar">Verificador</a></nav>
   <span class="chip">PROTOTIPO · SOLANA</span>
 </header>
 <main>
@@ -19,7 +19,7 @@
       <p class="eyebrow"><span></span> PASAPORTE DE ORIGEN</p>
       <h1 id="hero-title">Cada botella<br>tiene <em>historia.</em></h1>
       <p class="lead">Escanea su etiqueta y consulta el registro que emitió la viña en Solana. Sin descargar una app ni conectar tu billetera.</p>
-      <div class="cta"><a class="primary" href="#verificar">Ir al verificador <span aria-hidden="true">↗</span></a><a class="quiet" href="#botella">Explorar la botella <span aria-hidden="true">↓</span></a></div>
+      <div class="cta"><a class="primary" href="#verificar">Ir al verificador <span aria-hidden="true">↗</span></a><a class="quiet" href="#pasaporte">Ver pasaporte NFT <span aria-hidden="true">↓</span></a></div>
       <div class="edition"><div><small>LOTE DE DEMOSTRACIÓN</small><strong>Origen 1.200</strong></div><div><small>IDENTIFICADOR DE EJEMPLO</small><strong>Botella <span>0401</span></strong></div></div>
     </div>
     <figure class="stage" id="botella" aria-labelledby="stage-title">
@@ -78,6 +78,31 @@
     <article><p>01 / EMISIÓN</p><h3>La viña registra.</h3><span>La billetera autorizada vincula el lote y el número de botella en Solana.</span></article>
     <article><p>02 / ETIQUETA</p><h3>El QR conecta.</h3><span>La contraetiqueta lleva al verificador. El número impreso permite consultar sin cámara.</span></article>
     <article><p>03 / CONSULTA</p><h3>Tú verificas.</h3><span>Consulta si el registro está emitido, retirado o no existe, sin iniciar sesión.</span></article>
+  </section>
+  <section class="passport" id="pasaporte" aria-labelledby="passport-title">
+    <header class="passport-head">
+      <div>
+        <p class="eyebrow"><span></span> PASAPORTE NFT · EXPERIMENTO METAPLEX CORE</p>
+        <h2 id="passport-title">La historia de la <em>0401.</em></h2>
+        <p>Una ficha digital reconocible por una billetera. El registro de Terruá sigue siendo la referencia para comprobar si la botella existe o fue retirada.</p>
+      </div>
+      <span class="passport-proof" id="nft-status">MUESTRA · SIN EMISIÓN EN DEVNET</span>
+    </header>
+    <div class="passport-grid">
+      <figure class="passport-art">
+        <img src="/nft/0401.svg" width="640" height="764" loading="lazy" decoding="async" alt="Arte de muestra del NFT Terruá 0401, botella y lote Origen 1.200">
+        <figcaption><span>ORIGEN 1.200</span><span>ARTE DE MUESTRA</span></figcaption>
+      </figure>
+      <div class="passport-content">
+        <div class="passport-facts"><div><small>ORIGEN DE MUESTRA</small><strong>Valle del Maipo</strong></div><div><small>COSECHA</small><strong>2025</strong></div></div>
+        <h3>Bitácora de producción</h3>
+        <p class="passport-muted">Datos ficticios declarados por un emisor de prueba. El NFT no certifica el vino ni su propiedad.</p>
+        <ol id="nft-stages" class="nft-stages" aria-label="Etapas de producción"></ol>
+        <div class="nft-stage-detail" id="nft-stage-detail" aria-live="polite"></div>
+        <div class="passport-actions"><a href="#verificar" class="primary" id="nft-verify">Comprobar botella 0401 <span aria-hidden="true">↗</span></a><a href="/nft/0401.json" id="nft-json" class="quiet">Ver metadata JSON</a></div>
+        <details class="passport-technical"><summary>¿Qué se guarda en Solana?</summary><p>El NFT enlaza a la metadata; el piloto valida esa ficha con una huella SHA-256 y la vincula al registro único de la botella. La bitácora queda fuera de la cadena.</p></details>
+      </div>
+    </div>
   </section>
   <section class="card" id="verificar" aria-labelledby="verify-title">
     <p class="eyebrow"><span></span> COMPROBACIÓN PÚBLICA · DEVNET</p>
