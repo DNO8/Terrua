@@ -113,3 +113,20 @@ async function production(){
 }
 byId('nft-verify').addEventListener('click',()=>byId('example').click())
 production()
+
+byId('verify-lab').addEventListener('click',async event=>{
+  const button=event.currentTarget, status=byId('lab-result')
+  button.disabled=true
+  status.textContent='Comparando el archivo archivado…'
+  try{
+    const [file,record]=await Promise.all(['/nft/lab/metadata.json','/nft/lab/receipt.json'].map(path=>fetch(path,{credentials:'same-origin'})))
+    if(!file.ok||!record.ok)throw new Error()
+    const [raw,receipt]=await Promise.all([file.arrayBuffer(),record.json()])
+    const metadata=JSON.parse(new TextDecoder().decode(raw))
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),v=>v.toString(16).padStart(2,'0')).join('')
+    if(receipt.scope!=='local-litesvm-only'||!receipt.mint?.accepted||metadata.terrua?.core_asset!==receipt.asset
+       || metadata.terrua?.registry_pda!==receipt.bottlePda || hash!==receipt.metadataSha256)throw new Error()
+    status.textContent=`Coincide con el recibo de laboratorio (SHA-256 ${hash.slice(0,12)}…). No valida una emisión en Devnet.`
+  }catch{status.textContent='No pudimos comprobar el archivo local. No se mostrará como verificado.'}
+  finally{button.disabled=false}
+})
