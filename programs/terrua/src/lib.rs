@@ -2,7 +2,7 @@ use solana_program::{
     account_info::{next_account_info, AccountInfo},
     entrypoint, entrypoint::ProgramResult,
     program::invoke_signed, program_error::ProgramError, pubkey::Pubkey,
-    system_instruction, system_program, sysvar::{rent::Rent, Sysvar},
+    system_instruction, system_program, sysvar::{instructions::{load_current_index_checked, load_instruction_at_checked}, rent::Rent, Sysvar},
 };
 
 entrypoint!(process_instruction);
@@ -14,6 +14,14 @@ const BOTTLE_MAGIC: &[u8; 8] = b"TERBOT01";
 const LOT_LEN: usize = 8 + 32 + 2 + 2 + 32;
 const BOTTLE_LEN: usize = 8 + 32 + 2 + 1;
 const MAX_BOTTLES: u16 = 1_200;
+const HISTORY_SEED: &[u8] = b"terrua-history-v1";
+const HISTORY_MAGIC: &[u8; 8] = b"TERPRO01";
+const HISTORY_LEN: usize = 361;
+const ROLE_OFFSET: usize = 233;
+const CORE_PROGRAM: Pubkey = solana_program::pubkey!("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d");
+const STAGE_ORDER: ProgramError = ProgramError::Custom(3);
+const FINAL_MINT: ProgramError = ProgramError::Custom(4);
+const WRONG_ROLE: ProgramError = ProgramError::Custom(5);
 
 const DUPLICATE: ProgramError = ProgramError::Custom(1);
 const WITHDRAWN: ProgramError = ProgramError::Custom(2);
@@ -97,8 +105,144 @@ pub fn process_instruction(
             }
             Ok(())
         }
+        [3, a, b, x, y, stage, tail @ ..] => {
+            if !(1..=4).contains(stage) || tail.len() != if *stage == 4 { 96 } else { 32 }
+                || tail[..32].iter().all(|&value| value == 0)
+            {
+                return Err(ProgramError::InvalidInstructionData);
+            }
+            record_production_stage(program, accounts, [*a, *b], [*x, *y], *stage, tail)
+        }
+        [4, a, b, x, y, roles @ ..] if roles.len() == 4 * 32 => {
+            configure_production_roles(program, accounts, [*a, *b], [*x, *y], roles)
+        }
         _ => Err(ProgramError::InvalidInstructionData),
     }
+}
+
+fn valid_production_bottle(
+    program: &Pubkey, issuer: &AccountInfo, lot: &AccountInfo, bottle: &AccountInfo,
+    lot_id: [u8; 2], serial: [u8; 2],
+) -> ProgramResult {
+    let expected_lot = Pubkey::find_program_address(&[LOT_SEED, issuer.key.as_ref(), &lot_id], program).0;
+    let expected_bottle = Pubkey::find_program_address(&[BOTTLE_SEED, expected_lot.as_ref(), &serial], program).0;
+    if lot.key != &expected_lot || lot.owner != program || bottle.key != &expected_bottle || bottle.owner != program {
+        return Err(ProgramError::InvalidAccountData);
+    }
+    let lot_state = lot.try_borrow_data()?;
+    let bottle_state = bottle.try_borrow_data()?;
+    if lot_state.len() != LOT_LEN || &lot_state[..8] != LOT_MAGIC || lot_state[40..42] != lot_id
+        || &lot_state[8..40] != issuer.key.as_ref()
+        || bottle_state.len() != BOTTLE_LEN || &bottle_state[..8] != BOTTLE_MAGIC
+        || &bottle_state[8..40] != lot.key.as_ref() || bottle_state[40..42] != serial
+    {
+        return Err(ProgramError::InvalidAccountData);
+    }
+    if bottle_state[42] != 1 {
+        return Err(WITHDRAWN);
+    }
+    Ok(())
+}
+
+fn configure_production_roles(
+    program: &Pubkey, accounts: &[AccountInfo], lot_id: [u8; 2], serial: [u8; 2], roles: &[u8],
+) -> ProgramResult {
+    let iter = &mut accounts.iter();
+    let issuer = next_account_info(iter)?;
+    let payer = next_account_info(iter)?;
+    let lot = next_account_info(iter)?;
+    let bottle = next_account_info(iter)?;
+    let history = next_account_info(iter)?;
+    let system = next_account_info(iter)?;
+    if !issuer.is_signer {
+        return Err(ProgramError::MissingRequiredSignature);
+    }
+    valid_production_bottle(program, issuer, lot, bottle, lot_id, serial)?;
+    for (i, key) in roles.chunks_exact(32).enumerate() {
+        if key.iter().all(|&x| x == 0) || roles.chunks_exact(32).take(i).any(|previous| previous == key) {
+            return Err(WRONG_ROLE);
+        }
+    }
+    let seeds = &[HISTORY_SEED, bottle.key.as_ref()];
+    open_pda(program, payer, history, system, seeds, HISTORY_LEN)?;
+    let mut state = history.try_borrow_mut_data()?;
+    state[..8].copy_from_slice(HISTORY_MAGIC);
+    state[8..40].copy_from_slice(bottle.key.as_ref());
+    state[ROLE_OFFSET..].copy_from_slice(roles);
+    Ok(())
+}
+
+fn record_production_stage(
+    program: &Pubkey, accounts: &[AccountInfo], lot_id: [u8; 2], serial: [u8; 2], stage: u8, payload: &[u8],
+) -> ProgramResult {
+    let iter = &mut accounts.iter();
+    let actor = next_account_info(iter)?;
+    let issuer = next_account_info(iter)?;
+    let lot = next_account_info(iter)?;
+    let bottle = next_account_info(iter)?;
+    let history = next_account_info(iter)?;
+    if !actor.is_signer {
+        return Err(ProgramError::MissingRequiredSignature);
+    }
+    valid_production_bottle(program, issuer, lot, bottle, lot_id, serial)?;
+    let expected_history = Pubkey::find_program_address(&[HISTORY_SEED, bottle.key.as_ref()], program).0;
+    if history.key != &expected_history || history.owner != program || !history.is_writable {
+        return Err(ProgramError::InvalidAccountData);
+    }
+    let mut state = history.try_borrow_mut_data()?;
+    if state.len() != HISTORY_LEN || &state[..8] != HISTORY_MAGIC || &state[8..40] != bottle.key.as_ref() {
+        return Err(ProgramError::InvalidAccountData);
+    }
+    let index = usize::from(stage - 1);
+    let role_slot = ROLE_OFFSET + index * 32;
+    if &state[role_slot..role_slot + 32] != actor.key.as_ref() {
+        return Err(WRONG_ROLE);
+    }
+    if state[40].checked_add(1) != Some(stage) {
+        return Err(STAGE_ORDER);
+    }
+    let slot = 41 + index * 32;
+    if stage == 4 {
+        let asset = Pubkey::new_from_array(payload[32..64].try_into().map_err(|_| FINAL_MINT)?);
+        let metadata = &payload[64..96];
+        if metadata.iter().all(|&x| x == 0) {
+            return Err(FINAL_MINT);
+        }
+        let payer = next_account_info(iter)?;
+        let instructions = next_account_info(iter)?;
+        if !payer.is_signer {
+            return Err(ProgramError::MissingRequiredSignature);
+        }
+        verify_nft_follows(program, instructions, actor.key, payer.key, issuer.key, &asset)?;
+        state[169..201].copy_from_slice(asset.as_ref());
+        state[201..233].copy_from_slice(metadata);
+    }
+    state[slot..slot + 32].copy_from_slice(&payload[..32]);
+    state[40] = stage;
+    Ok(())
+}
+
+fn verify_nft_follows(
+    program: &Pubkey, sysvar: &AccountInfo, actor: &Pubkey, payer: &Pubkey, issuer: &Pubkey, asset: &Pubkey,
+) -> ProgramResult {
+    if asset == actor || asset == issuer || asset == payer || asset == program || asset == &CORE_PROGRAM || asset == &system_program::ID {
+        return Err(FINAL_MINT);
+    }
+    let current = usize::from(load_current_index_checked(sysvar).map_err(|_| FINAL_MINT)?);
+    let this = load_instruction_at_checked(current, sysvar).map_err(|_| FINAL_MINT)?;
+    let next = load_instruction_at_checked(current + 1, sysvar).map_err(|_| FINAL_MINT)?;
+    // Core CreateV2(20), account state(0), paired with the same asset.
+    // The bottling wallet signs the authority; rent payer can be independent.
+    if this.program_id != *program || next.program_id != CORE_PROGRAM || !next.data.starts_with(&[20, 0])
+        || next.accounts.len() != 8 || next.accounts[0].pubkey != *asset
+        || !next.accounts[0].is_signer || !next.accounts[0].is_writable
+        || next.accounts[2].pubkey != *actor || !next.accounts[2].is_signer
+        || next.accounts[3].pubkey != *payer || !next.accounts[3].is_signer
+        || next.accounts[4].pubkey != *issuer || next.accounts[5].pubkey != *issuer
+    {
+        return Err(FINAL_MINT);
+    }
+    Ok(())
 }
 
 // An unfunded PDA can be created directly. A system-owned, empty PDA someone
