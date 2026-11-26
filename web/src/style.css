@@ -126,3 +126,36 @@ footer strong{font:normal 1.4rem/1 var(--serif);color:var(--wine)}
 .lab-actions .soft{font-size:.78rem;padding:.45rem .58rem}
 .lab-actions a{color:var(--wine);padding:.4rem 0}
 #lab-result:not(:empty){background:#f1e9dd;padding:.58rem .7rem;border-left:2px solid var(--wine)}
+
+.stage-image [hidden]{display:none!important}
+.viewer-help{font-size:.82rem;line-height:1.45;color:#ecd6cf;margin:.38rem 0 .6rem}
+.viewer-help a{text-underline-offset:.14em}
+@media (max-width:520px){
+  #viewer{inset:.3rem 0}
+  .viewer-layer{bottom:2.95rem;font-size:.7rem}
+  .stage-caption #show-model{min-height:44px}
+}
+
+.demo-network-state{border:1px solid #ab82735c;border-radius:.55rem;padding:.8rem .9rem;font-size:.88rem;line-height:1.5;color:#493531;margin:.85rem 0}
+.stage-action{font-weight:650}
+
+#local-viewer{position:absolute;inset:.35rem 0;display:grid;place-items:center;grid-template-rows:minmax(0,1fr) auto;background:radial-gradient(ellipse at 50% 36%,#543247,#261725 70%);border-radius:.55rem;overflow:hidden}
+#local-bottle{display:block;width:min(100%,330px);height:100%;object-fit:contain;cursor:grab;touch-action:pan-y}
+#local-bottle:active{cursor:grabbing}
+.rotation-controls{display:flex;gap:.4rem;padding:.28rem;justify-content:center}
+.rotation-controls button{min-height:36px;padding:.4rem .5rem;font-size:.75rem}
+.model-options{margin:.4rem 0}.model-options button[hidden]{display:none}
+
+.stage-signature{overflow-wrap:anywhere}.stage-signature code{font-size:.76em}
+
+.copy-control{display:block;margin:.25rem 0 .55rem;min-height:36px;padding:.3rem .65rem;font-size:.74rem}
+
+.production-live[hidden],.production-live button[hidden]{display:none!important}.production-live li{line-height:1.55;padding:.2rem;overflow-wrap:anywhere}.production-live li a{display:block}
+
+.native-canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.native-canvas:active{cursor:grabbing}
+.native-parts{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0}.native-parts[hidden],.model-code img[hidden],#show-model[hidden]{display:none!important}
+.native-parts button{min-height:44px}
+.model-code{margin:.45rem 0;border:1px solid #aa7f7e7d;border-radius:.4rem;padding:.6rem .75rem;color:#f2d9d3;font-size:.84rem;line-height:1.55}
+.model-code summary{cursor:pointer;font-weight:650;color:#fce9e0}
+.model-code p{margin:.48rem 0}.model-code img{margin-top:.22rem;display:block;max-width:100%;height:auto}
