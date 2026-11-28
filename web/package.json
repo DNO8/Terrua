@@ -6,14 +6,18 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test": "node --test"
+    "test": "node --test",
+    "test:svm": "node qa/validator-smoke.mjs"
   },
   "dependencies": {
     "@solana/web3.js": "1.98.4",
     "buffer": "6.0.3",
-    "qrcode": "1.5.4"
+    "qrcode": "1.5.4",
+    "three": "0.187.0"
   },
   "devDependencies": {
+    "@solana/kit": "8.6.0",
+    "litesvm": "1.6.2",
     "vite": "7.3.5"
   },
   "overrides": {
