@@ -1,6 +1,10 @@
 /* UI locale only: receipt bytes, signatures and metadata JSON are never changed. */
 (() => {
 const esToEn = new Map(Object.entries({
+  "Por qué partir en Chile": "Why start in Chile",
+  "En 2025, Chile exportó 692 millones de litros de vino por US$1.523 millones. El punto de partida de Terruá son las viñas chilenas que trabajan con embotelladores e importadores: un tercero puede comprobar quién firmó cada etapa sin pedir acceso al sistema de la viña.": "In 2025, Chile exported 692 million liters of wine worth US$1.523 billion. Terruá is starting with Chilean wineries that work with bottlers and importers: an outside party can check who signed each step without asking for access to the winery’s system.",
+  "Fuente: Odepa, enero de 2026": "Source: Odepa, January 2026",
+  "Fondo:": "Background:",
   "Compara con la prueba de laboratorio": "Compare with the lab run",
   "Explora el NFT de la botella de muestra 0401. Abre cada firma en Solana Explorer y descarga la metadata vinculada a la acuñación.": "Explore the NFT for sample bottle 0401. Open each signature in Solana Explorer and download the metadata linked to the mint.",
   "EL PROBLEMA": "THE PROBLEM",
@@ -100,7 +104,6 @@ const esToEn = new Map(Object.entries({
   "La ficha incluye lote, serie y etapas de producción. El diseño vincula el NFT con la botella y registra una huella digital para detectar cambios en la ficha. Metaplex Core da al NFT un formato que otras herramientas compatibles pueden leer.": "The metadata includes the lot, serial number and production stages. The passport links the NFT to the bottle and records a hash to detect changes to the metadata. Metaplex Core lets compatible tools read the NFT.",
   "¿El QR garantiza que el vino sea auténtico?": "Does the QR code prove the wine is authentic?",
   "No. El QR puede copiarse: solo abre el registro. La serie va al frente y el QR al dorso. Un código oculto bajo la cápsula podría añadir otra comprobación después de abrirla, pero no está implementado. El NFT tampoco acredita propiedad de la botella física.": "No. The QR code can be copied and only opens the record. The serial number goes on the front, and the QR code on the back. A hidden code under the capsule could add a check after opening, but it is not implemented. The NFT does not prove ownership of the physical bottle.",
-  "¿De dónde vienen los recursos visuales?": "Where do the visuals come from?",
   "«Wine Bottle», de Sean Thomas, se usa bajo CC BY 4.0. Terruá optimizó las texturas y añadió los marcadores. Fondo": "“Wine Bottle” by Sean Thomas is used under CC BY 4.0. Terruá optimized the textures and added the markers. Background:",
   "de React Bits (": "by React Bits (",
   "licencia": "license",
