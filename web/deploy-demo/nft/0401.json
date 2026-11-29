@@ -1,0 +1,32 @@
+{
+  "name": "Terrua Origin 1200 #0401",
+  "description": "Pasaporte de prueba. Describe un proceso de producción ficticio; no certifica vino ni titularidad.",
+  "image": "https://terrua-solana.vercel.app/nft/0401.svg",
+  "external_url": "https://terrua-solana.vercel.app/?b=0401#verificar",
+  "attributes": [
+    { "trait_type": "Lote", "value": "Origen 1.200" },
+    { "trait_type": "Botella", "value": "0401" },
+    { "trait_type": "Origen de muestra", "value": "Valle del Maipo, Chile" },
+    { "trait_type": "Cosecha", "value": "2025" }
+  ],
+  "properties": {
+    "category": "image",
+    "files": [{
+      "uri": "https://terrua-solana.vercel.app/nft/0401.svg",
+      "type": "image/svg+xml"
+    }]
+  },
+  "terrua": {
+    "schema": "terrua.bottle-passport.v1",
+    "network": "preview",
+    "demo": true,
+    "lot": "Origen 1.200",
+    "serial": "0401",
+    "production": [
+      { "key": "harvest", "title": "Vendimia manual", "date": "2025-03-15", "description": "La uva se cosecha y se registra en un lote de origen. Fecha y región son de muestra." },
+      { "key": "fermentation", "title": "Fermentación en acero", "date": "2025-03-31", "description": "El emisor registra el método de fermentación del lote en estanques de acero inoxidable." },
+      { "key": "aging", "title": "Crianza en barrica", "date": "2025-12-10", "description": "La ficha de producción anota el fin de la crianza en barrica para este lote de demostración." },
+      { "key": "bottling", "title": "Embotellado y etiqueta", "date": "2026-01-15", "description": "Se asigna el número 0401. El código QR impreso abriría el verificador público de esa botella." }
+    ]
+  }
+}

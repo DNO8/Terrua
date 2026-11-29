@@ -1,0 +1,67 @@
+{
+  "name": "Terruá • Origen 1.200 • #0401",
+  "description": "Pasaporte coleccionable de una botella de muestra de Origen 1.200, con cuatro etapas ilustrativas de producción. No representa vino físico ni otorga propiedad o derechos de rescate.",
+  "image": "https://terrua.test/art/0401.png",
+  "external_url": "https://terrua.test/verify?b=0401",
+  "attributes": [
+    {
+      "trait_type": "Lote",
+      "value": "Origen 1.200"
+    },
+    {
+      "trait_type": "Botella",
+      "value": "0401"
+    },
+    {
+      "trait_type": "Añada",
+      "value": 2025
+    },
+    {
+      "trait_type": "Zona ilustrativa",
+      "value": "Valle del Maipo / Chile"
+    }
+  ],
+  "properties": {
+    "category": "image",
+    "files": [
+      {
+        "uri": "https://terrua.test/art/0401.png",
+        "type": "image/png"
+      }
+    ]
+  },
+  "terrua": {
+    "schema": "terrua.bottle-passport.v1",
+    "network": "local-svm",
+    "demo": true,
+    "lot": "Origen 1.200",
+    "serial": "0401",
+    "issuer": "8U2yVWnwzDraHiUf5L9jXoJmVq9pHt6QBmBZBhxp2x4u",
+    "registry_program": "9nve4CZv4FWj6ZJ36QsFrHxrhdkzJwSAsp972pQzWZUk",
+    "registry_pda": "dpLVpnWWbHgTRRQUeysxytpiGJb3NgFK16yghJVRKY7",
+    "registry_manifest_sha256": "98f99d2d562eabef3dc79824a352fd059a2d305d7ec20be4440939ac596159df",
+    "core_asset": "HncyfFf7TUf8DgMoeXL6fCB5yaRf5fKstoWWZho6dyuE",
+    "production": {
+      "responsibility": "Contenido editorial de demostración; no es una certificación física.",
+      "region": "Valle del Maipo / Chile",
+      "stages": [
+        {
+          "stage": "Vendimia manual",
+          "date": "2025-03-15"
+        },
+        {
+          "stage": "Fermentación en acero",
+          "date": "2025-03-31"
+        },
+        {
+          "stage": "Crianza en barrica",
+          "date": "2025-12-10"
+        },
+        {
+          "stage": "Embotellado",
+          "date": "2026-01-15"
+        }
+      ]
+    }
+  }
+}

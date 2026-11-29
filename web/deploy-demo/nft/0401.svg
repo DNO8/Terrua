@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="764" viewBox="0 0 640 764" role="img" aria-labelledby="title desc">
+<title id="title">Terruá · Pasaporte 0401</title><desc id="desc">Arte original de una botella bordó, con el lote Origen 1.200 y el número de pasaporte 0401.</desc>
+<defs>
+ <radialGradient id="bg" cx=".5" cy=".42" r=".74"><stop stop-color="#794455"/><stop offset=".7" stop-color="#361e35"/><stop offset="1" stop-color="#261a2d"/></radialGradient>
+ <linearGradient id="glass"><stop stop-color="#160e1a"/><stop offset=".27" stop-color="#673245"/><stop offset=".39" stop-color="#4d263b"/><stop offset=".8" stop-color="#1b1220"/><stop offset="1" stop-color="#100b15"/></linearGradient>
+ <linearGradient id="foil"><stop stop-color="#40243a"/><stop offset=".48" stop-color="#b17684"/><stop offset="1" stop-color="#53334d"/></linearGradient>
+ <linearGradient id="paper"><stop stop-color="#cdb491"/><stop offset=".37" stop-color="#f1dac0"/><stop offset="1" stop-color="#a88971"/></linearGradient>
+</defs>
+<rect width="640" height="764" fill="url(#bg)"/>
+<g fill="none" stroke="#efc9a2" stroke-opacity=".36">
+ <rect x="25" y="25" width="590" height="714" rx="2"/><rect x="36" y="36" width="568" height="692"/>
+ <circle cx="320" cy="342" r="197"/><circle cx="320" cy="342" r="169"/><circle cx="320" cy="342" r="140"/>
+ <path d="M76 342h488M320 102v481M133 155l374 374M507 155 133 529" stroke-opacity=".19"/>
+ <path d="M60 78h53m414 0h53M60 688h53m414 0h53"/>
+</g>
+<text x="320" y="91" fill="#f1d2b7" text-anchor="middle" font-family="Georgia,serif" font-size="32" letter-spacing="10">TERRUÁ</text>
+<path d="M286 130h69l-2 146c0 27 51 38 57 80l2 175q0 24-28 27H254q-27-3-27-27l2-175c6-42 56-53 56-80Z" fill="url(#glass)" stroke="#bd8197"/>
+<path d="M283 132q0-7 8-7h58q7 0 8 7l-3 94h-69Z" fill="url(#foil)"/>
+<path d="M286 141h67m-66 67h66" stroke="#ebbec0" opacity=".58"/>
+<path d="M232 376q89 13 177 0l1 105q-88 13-179 0Z" fill="url(#paper)"/>
+<text x="320" y="423" text-anchor="middle" fill="#4b273b" font-family="Georgia,serif" font-size="26">Origen 1.200</text>
+<text x="320" y="450" text-anchor="middle" fill="#533b45" font-family="sans-serif" font-size="11" letter-spacing="3">COSECHA 2025</text>
+<text x="320" y="642" text-anchor="middle" fill="#fff0d5" font-family="Georgia,serif" font-size="66">0401</text>
+<text x="320" y="680" text-anchor="middle" fill="#f1c7a4" font-family="sans-serif" font-size="12" letter-spacing="4">PASAPORTE · EDICIÓN DEMO</text>
+</svg>

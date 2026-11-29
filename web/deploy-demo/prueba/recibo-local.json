@@ -1,0 +1,61 @@
+{
+  "scope": "http + genuine role-aware Terruá/Core execution in local LiteSVM, no Devnet",
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Vendimia",
+      "signer": "12JrMUhgS9MBfDQzr9Ei8GF8ae654QG3ud1xFQk55z56",
+      "commitment": "6d7fc64ce7fa1c5a1501da36eaba4db28ec52e3ca76d372ac2187d56f9ce1281",
+      "status": "finalized"
+    },
+    {
+      "stage": 2,
+      "name": "Fermentación",
+      "signer": "GLGNsurcj2eK65HMoFaq6MqCwyCDmhGH8kxnkoSVbmzN",
+      "commitment": "2b914a855684912f2735bb0baa9e5486d6a86b73b884906062a79c0f4470075f",
+      "status": "finalized"
+    },
+    {
+      "stage": 3,
+      "name": "Crianza",
+      "signer": "ESiwtjvD78EZLG7MQDDrCXWVkrp1N8oZJpfJ6ag9RrwF",
+      "commitment": "bbd560e21e0e00276fbe0e306bbcf0badea5a467e9e6e8c9fcf55cc8cf5752a9",
+      "status": "finalized"
+    },
+    {
+      "stage": 4,
+      "name": "Embotellado",
+      "signer": "227iAHUKLwB8wy89TB3gSYtGjvcUkX5m5gq53hhykKXp",
+      "commitment": "bdec39b3120b41a0d747542ab366a16fb54e8e7945296d1a28fa566193ecaa41",
+      "status": "finalized"
+    }
+  ],
+  "receipts": [
+    {
+      "stage": 1,
+      "signature": "5u8uRxrSrMtxwThYs2KE7yJmBjSTpQhMUaCCHyg4ibHj3zwiv4Mks8g7tq6DcFjmTo4J4msM4DAbC2Avnr44DNZk",
+      "slot": 150
+    },
+    {
+      "stage": 2,
+      "signature": "4a46tfVLrR1z7d2KpFq6UUhBivPPnjdSrscKPZEedqMkNS3ihmVqHNeyhNeK1rNF7jv8y8b2UDZa5UnfB3KecZTP",
+      "slot": 151
+    },
+    {
+      "stage": 3,
+      "signature": "4uFgzDZsh1RWRDWAQpNi7WvSCmujsfXXvk7RP1ufJizAuYgFzRAyHH5oxHTKKtwMzDkKBpoGdJEKJYnngezzf39Q",
+      "slot": 152
+    },
+    {
+      "stage": 4,
+      "signature": "uwnzAe7DEYoqG3CoPoPmWEo1m2yGor2vEtq1YGrWZaAhj8c7x6tS2vSf5csyok5dejgg9rBxmmWrfVKcKUSyoe2",
+      "slot": 153
+    }
+  ],
+  "nft": "6gQXw5nsN3T8n6eYUKqdzmJ2pWLhiqX5FPA1Kyt6Rtnf",
+  "metadataSha256": "8d71316c50301c1c90755b01ddb17a2b5cef26886ab665c2f715b0d350943038",
+  "lastWireBytes": 933,
+  "commit": "345d2f93584c17f64079e1ca7abc75691d5b15ed",
+  "programSha256": "5ec21695d7bf8a867c7e4b666af7f5d5bc552a689616724fb0fa4dbab5df6743",
+  "coreSha256": "5b4dacdae4af476d3c9d8aa6712883f559ba0e13705f9b244d96d1fd0dd56ce5"
+}
