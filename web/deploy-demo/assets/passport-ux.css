@@ -9,3 +9,5 @@
 #pasaporte .bottle-tools #show-model{margin:.3rem 0}
 #pasaporte .bottle-tools .native-parts{margin-top:.35rem}
 @media(max-width:580px){#pasaporte .passport-actions .primary{width:100%;text-align:center}#pasaporte .passport-actions{gap:.3rem}}
+
+.value-case h2{margin-bottom:.6rem}.value-case h3{margin:.1rem 0 .5rem;font-size:1.2rem}.value-case p{max-width:72ch}.value-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem 2rem}.value-case details{margin-top:.7rem}.value-case summary{font-weight:650;cursor:pointer;padding:.35rem 0}@media(max-width:680px){.value-grid{grid-template-columns:1fr;gap:.35rem}}

@@ -1,6 +1,17 @@
 /* UI locale only: receipt bytes, signatures and metadata JSON are never changed. */
 (() => {
 const esToEn = new Map(Object.entries({
+  "Compara con la prueba de laboratorio": "Compare with the lab run",
+  "Explora el NFT de la botella de muestra 0401. Abre cada firma en Solana Explorer y descarga la metadata vinculada a la acuñación.": "Explore the NFT for sample bottle 0401. Open each signature in Solana Explorer and download the metadata linked to the mint.",
+  "EL PROBLEMA": "THE PROBLEM",
+  "Un historial que no dependa de un solo actor": "A record no single party controls",
+  "El origen de un vino suele quedar repartido entre planillas, documentos y sistemas de la viña. Un QR puede mostrar una ficha, pero por sí solo no revela quién aprobó cada etapa ni si la ficha cambió después.": "A wine’s origin is often scattered across spreadsheets, documents and winery systems. A QR code can show a product page, but on its own it cannot tell buyers who signed off on each step or whether the record changed later.",
+  "Para quién": "Who it is for",
+  "Viñas pequeñas que quieren demostrar procedencia a compradores y distribuidores, especialmente cuando participan distintos productores, embotelladores o verificadores.": "Small wineries that need to show provenance to buyers and distributors, especially when growers, bottlers or verifiers work independently.",
+  "Qué agrega Solana": "What Solana adds",
+  "Cada participante firma su etapa. El NFT enlaza la botella numerada con esas firmas y con una huella del JSON. Un tercero puede comprobar las transacciones sin pedir acceso al sistema de la viña.": "Each participant signs their own step. The NFT links the numbered bottle to those signatures and a fingerprint of the metadata. Anyone can check the transactions without asking for access to the winery’s system.",
+  "Cuándo basta un QR tradicional": "When a traditional QR is enough",
+  "Si una sola viña administra todo y sus clientes confían en su registro, un QR y una base de datos son más simples. Terruá aporta cuando otras partes necesitan comprobar el historial por su cuenta. El QR no certifica por sí solo que la botella física sea auténtica.": "If one winery runs the whole process and buyers trust its record, a QR code and a database are simpler. Terruá adds value when other parties need to check the history independently. A QR code alone does not authenticate the physical bottle.",
   "Terruá: del sello en una botella a un registro de origen consultable en Solana.": "Terruá: from the seal on a wine bottle to a verifiable record of origin on Solana.",
   "Terruá / Pasaporte de origen": "Terruá / Origin Passport",
   "Terruá inicio": "Terruá home",

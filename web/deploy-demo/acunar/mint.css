@@ -16,3 +16,5 @@ pre{font-size:.8rem;background:#f1e8df;padding:.8rem;max-height:17rem;overflow:a
 
 .nft-art{margin:0 0 .75rem}.nft-art img{display:block;width:min(100%,14rem);height:auto;aspect-ratio:1;border-radius:.6rem}.nft-art figcaption{font-size:.79rem;color:#6a4e59;margin-top:.35rem}
 
+
+#devnet-proof{margin-top:1rem}.devnet-grid{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1rem 1.5rem}.devnet-nft-art{display:block;width:100%;height:auto;max-width:15rem;border-radius:.6rem}.devnet-facts{display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem}.devnet-facts dd{margin:0}.devnet-stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;gap:.4rem}.devnet-stages li{padding:0}.devnet-stages a{display:block;padding:.65rem .7rem}.lab-compare>summary{padding:.35rem 0}@media(max-width:585px){.devnet-grid{grid-template-columns:1fr}.devnet-stages{grid-template-columns:1fr}}

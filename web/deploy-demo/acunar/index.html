@@ -7,13 +7,16 @@
 <script src="./mint.mjs" type="module"></script>
 <link rel="stylesheet" href="/assets/locale.css">
 <script defer src="/assets/locale.js"></script>
+<script type="module" src="./devnet.mjs"></script>
 </head>
 <body><main>
 <header><a href="/#pasaporte">← Back to Terruá</a><span>Bottle 0401 · Origen 1.200</span>  <button class="locale-toggle" type="button" aria-label="Cambiar a español" lang="es" data-locale-toggle>ES</button>
 </header>
 <p class="eyebrow">ORIGIN PASSPORT</p>
 <h1>From bottle to NFT</h1>
-<p class="intro">Follow four production signatures and see which details are linked to the passport when it is minted.</p>
+<p class="intro">Explore the NFT for sample bottle 0401. Open each signature in Solana Explorer and download the metadata linked to the mint.</p>
+<section id="devnet-proof" class="info" translate="no" aria-live="polite" hidden></section>
+<details class="lab-compare"><summary>Compare with the lab run</summary>
 <p class="notice"><strong>Lab mode.</strong> This walkthrough replays a LiteSVM test. It does not sign or mint again and does not require a wallet. The <a href="https://explorer.solana.com/address/6bsL2bmrcNbschx8fHaYVmC2tQot5VeqEgHrkgBMX5bc?cluster=devnet">Terruá program is on Devnet</a>; this NFT was minted locally.</p>
 <div class="mint-grid">
 <section aria-labelledby="metadata-title"><h2 id="metadata-title">NFT and metadata</h2>
@@ -42,5 +45,6 @@
 
 </section>
 </div>
+</details>
 <footer><a href="/prueba/">View the other local test</a><a href="https://github.com/DNO8/Terrua">Code on GitHub</a></footer>
 </main></body></html>

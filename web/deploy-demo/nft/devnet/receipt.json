@@ -1,0 +1,44 @@
+{
+  "network": "devnet",
+  "serial": "0401",
+  "program": "6bsL2bmrcNbschx8fHaYVmC2tQot5VeqEgHrkgBMX5bc",
+  "nft": "EqHMybM44N89nch8ANsgZunT9QbDN4Sgn3CBt64QpidF",
+  "metadataUri": "https://terrua-solana.vercel.app/nft/devnet/0401.json",
+  "metadataSha256": "2aba21ede444d447bd0e19487036dc31157ea344f397720fa0d7547d251da22d",
+  "history": "3uiKQsRgyyZScEUXzkcdEhV7BnGekHyTk8XPdFmodJjS",
+  "stages": [
+    {
+      "stage": 1,
+      "date": "2025-03-15",
+      "actor": "9c6E9wRqsow9X1MttAR4aKFphWzFA2873p4fCKYwArz1",
+      "commitment": "fddc0fae99d5c5ec274003d09da01fca3b8f8f8b0e2c353e1ef726f281e9ddd8",
+      "signature": "4HgHN7dNTMF871uEZhc5CtAQ78AQiRGtZdBC1kt1AVxx5Xp6gnR5WFgnjeSmoPgSNCbuRqi9ozJudnoT2MU5Sqto",
+      "slot": 527502920
+    },
+    {
+      "stage": 2,
+      "date": "2025-03-31",
+      "actor": "AQv9kzkPSFGDqqh1yJRDXsaztQ6EbxWyrarfteCYK5mK",
+      "commitment": "28dc225d8cfe8203695355df8566220b89f1aca9ca0aab70ee4ad2e11231e90d",
+      "signature": "2sVR3pQ8pt7TbW1REC6Zdz3wmB1wDtcYJiUn8ALjzwxhARHmMZgH4T9oxU1mQ6KvuJzuftrqT4Fy1UBrh9ZctGWz",
+      "slot": 527502994
+    },
+    {
+      "stage": 3,
+      "date": "2025-12-10",
+      "actor": "4z67fCqb5bvRHpRTPrFoMer6ePeEhE9w8eBaaNkdVZmt",
+      "commitment": "8bbcb7cda5d7121baa1107a449a6a7f355c454e6d020e491aa7cef5b06d81aab",
+      "signature": "4HnJZ1wLFkkGhv7s27amtRaCtMi4zfemcXv7s26Dh5sTRSvsjRw4qUyqJiLG4AQGnHtnyMmUfa5HqnKLZTD228yY",
+      "slot": 527503055
+    },
+    {
+      "stage": 4,
+      "date": "2026-01-15",
+      "actor": "5cEjamfDQRu7Uqp4381ZQxet1zetuzLSAFXvroqYzFoT",
+      "commitment": "f31ec3aa4d1029e119746eb49127119692c6b0d4e9d4ef42462e1b65accae45d",
+      "signature": "23ZbYyuTbRsDXsznvqRk9b4JKoYf4UjhGqxABiCLChpgHsjVdG53ad3LNqh1CXUWDWRX1yWhuuiA5WD6FZt1DDCP",
+      "slot": 527503129
+    }
+  ],
+  "spentLamports": 8082800
+}
