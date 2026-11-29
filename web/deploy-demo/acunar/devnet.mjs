@@ -43,7 +43,10 @@ try{
    const links=make('p','')
    const md=a(es?'Descargar metadata':'Download metadata','/nft/devnet/0401.json');md.download='terrua-0401-devnet.json'
    links.append(a(es?'Ver NFT en Solana Explorer ↗':'View NFT in Solana Explorer ↗',origin+'/address/'+pin.nft+'?cluster=devnet'),' · ',md)
-   const details=make('details',''); details.append(make('summary',es?'Huella de la metadata verificada':'Verified metadata fingerprint'),make('code',h))
+   const details=make('details','')
+   const technicalLinks=make('p','')
+   technicalLinks.append(a(es?'Ver programa en Solana Explorer':'View program in Solana Explorer',origin+'/address/'+pin.program+'?cluster=devnet'),' · ',a(es?'Ver transacción de despliegue':'View deployment transaction',origin+'/tx/4Wcoi5164rbEQhUtixkwF9ztsCyGDeXuwJMTCqq4gbyFCPeY5zSXbZuxSo44jTTyttyuPr67Ck5TzC5kTAgenzzc?cluster=devnet'))
+   details.append(make('summary',es?'Detalles técnicos':'Technical details'),make('p','SHA-256'),make('code',h),technicalLinks)
    const side=make('div','');side.append(name,facts,list,links,details);
    const grid=make('div','');grid.className='devnet-grid';grid.append(image,side);
    card.replaceChildren(h2,intro,grid);card.hidden=false
