@@ -1,0 +1,82 @@
+{
+  "name": "Terruá • Origen 1.200 • #0401",
+  "description": "Pasaporte coleccionable de una botella de muestra de Origen 1.200, con cuatro etapas ilustrativas de producción. No representa vino físico ni otorga propiedad o derechos de rescate.",
+  "image": "https://terrua-solana.vercel.app/nft/devnet/0401.png",
+  "external_url": "https://terrua-solana.vercel.app/acunar/?b=0401",
+  "attributes": [
+    {
+      "trait_type": "Lote",
+      "value": "Origen 1.200"
+    },
+    {
+      "trait_type": "Botella",
+      "value": "0401"
+    },
+    {
+      "trait_type": "Añada",
+      "value": 2025
+    },
+    {
+      "trait_type": "Zona ilustrativa",
+      "value": "Valle del Maipo / Chile"
+    }
+  ],
+  "properties": {
+    "category": "image",
+    "files": [
+      {
+        "uri": "https://terrua-solana.vercel.app/nft/devnet/0401.png",
+        "type": "image/png"
+      }
+    ]
+  },
+  "terrua": {
+    "schema": "terrua.bottle-passport.v1",
+    "network": "devnet",
+    "demo": true,
+    "lot": "Origen 1.200",
+    "serial": "0401",
+    "issuer": "5RvwCoYCE3dHABoppZFRb1fwk6yqW5xfdjRBUcZd86tG",
+    "registry_program": "6bsL2bmrcNbschx8fHaYVmC2tQot5VeqEgHrkgBMX5bc",
+    "registry_pda": "FQBhe54RqMtJRTBNrkRowDqX5egG28tEvtgMC227k7mr",
+    "registry_manifest_sha256": "98f99d2d562eabef3dc79824a352fd059a2d305d7ec20be4440939ac596159df",
+    "core_asset": "EqHMybM44N89nch8ANsgZunT9QbDN4Sgn3CBt64QpidF",
+    "production": {
+      "responsibility": "Contenido editorial de demostración; no es una certificación física.",
+      "region": "Valle del Maipo / Chile",
+      "stages": [
+        {
+          "stage": "Vendimia manual",
+          "date": "2025-03-15"
+        },
+        {
+          "stage": "Fermentación en acero",
+          "date": "2025-03-31"
+        },
+        {
+          "stage": "Crianza en barrica",
+          "date": "2025-12-10"
+        },
+        {
+          "stage": "Embotellado",
+          "date": "2026-01-15"
+        }
+      ],
+      "history": "3uiKQsRgyyZScEUXzkcdEhV7BnGekHyTk8XPdFmodJjS",
+      "commitments": [
+        "fddc0fae99d5c5ec274003d09da01fca3b8f8f8b0e2c353e1ef726f281e9ddd8",
+        "28dc225d8cfe8203695355df8566220b89f1aca9ca0aab70ee4ad2e11231e90d",
+        "8bbcb7cda5d7121baa1107a449a6a7f355c454e6d020e491aa7cef5b06d81aab",
+        "f31ec3aa4d1029e119746eb49127119692c6b0d4e9d4ef42462e1b65accae45d"
+      ],
+      "aggregate_sha256": "a5596e13ee7e42e8e613b9901ea0ff55d1dfb0a7d2ce3f5a5e525bb53e116cf3",
+      "role_wallets": [
+        "9c6E9wRqsow9X1MttAR4aKFphWzFA2873p4fCKYwArz1",
+        "AQv9kzkPSFGDqqh1yJRDXsaztQ6EbxWyrarfteCYK5mK",
+        "4z67fCqb5bvRHpRTPrFoMer6ePeEhE9w8eBaaNkdVZmt",
+        "5cEjamfDQRu7Uqp4381ZQxet1zetuzLSAFXvroqYzFoT"
+      ],
+      "auth": "terrua-stage-signatures-v1"
+    }
+  }
+}
