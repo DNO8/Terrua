@@ -1,43 +1,46 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Terruá · Recorrido de acuñación</title>
+<title>Terruá · Mint walkthrough</title>
 <link rel="stylesheet" href="../prueba/prueba.css"><link rel="stylesheet" href="./mint.css">
 <script src="./mint.mjs" type="module"></script>
+<link rel="stylesheet" href="/assets/locale.css">
+<script defer src="/assets/locale.js"></script>
 </head>
 <body><main>
-<header><a href="/#pasaporte">← Volver a Terruá</a><span>Botella 0401 · Origen 1.200</span></header>
-<p class="eyebrow">PASAPORTE DE ORIGEN</p>
-<h1>De la botella al NFT</h1>
-<p class="intro">Sigue cuatro firmas de producción y comprueba qué datos quedan vinculados al pasaporte al acuñarlo.</p>
-<p class="notice"><strong>Modo laboratorio.</strong> El recorrido reproduce una prueba ejecutada en LiteSVM. No firma ni acuña otra vez y no requiere billetera. El <a href="https://explorer.solana.com/address/6bsL2bmrcNbschx8fHaYVmC2tQot5VeqEgHrkgBMX5bc?cluster=devnet">programa de Terruá está en Devnet</a>; este NFT se creó localmente.</p>
+<header><a href="/#pasaporte">← Back to Terruá</a><span>Bottle 0401 · Origen 1.200</span>  <button class="locale-toggle" type="button" aria-label="Cambiar a español" lang="es" data-locale-toggle>ES</button>
+</header>
+<p class="eyebrow">ORIGIN PASSPORT</p>
+<h1>From bottle to NFT</h1>
+<p class="intro">Follow four production signatures and see which details are linked to the passport when it is minted.</p>
+<p class="notice"><strong>Lab mode.</strong> This walkthrough replays a LiteSVM test. It does not sign or mint again and does not require a wallet. The <a href="https://explorer.solana.com/address/6bsL2bmrcNbschx8fHaYVmC2tQot5VeqEgHrkgBMX5bc?cluster=devnet">Terruá program is on Devnet</a>; this NFT was minted locally.</p>
 <div class="mint-grid">
-<section aria-labelledby="metadata-title"><h2 id="metadata-title">NFT y metadata</h2>
+<section aria-labelledby="metadata-title"><h2 id="metadata-title">NFT and metadata</h2>
 <article class="info" id="metadata" hidden>
-<figure class="nft-art"><img src="../nft/0401.svg" width="500" height="500" alt="Ilustración del pasaporte de la botella 0401"><figcaption>Ilustración de la 0401. El JSON original conserva la URL de laboratorio.</figcaption></figure>
-<p class="tag">✓ El SHA-256 coincide con el comprobante</p>
+<figure class="nft-art"><img src="../nft/0401.svg" width="500" height="500" alt="Illustration of the passport for bottle 0401"><figcaption>Illustration of bottle 0401. The original JSON retains the lab URL.</figcaption></figure>
+<p class="tag">✓ The SHA-256 hash matches the receipt</p>
 <h3 id="nft-name"></h3><p id="nft-description"></p>
 <dl id="traits"></dl>
-<h4>Etapas registradas</h4><ol id="dates"></ol>
+<h4>Recorded stages</h4><ol id="dates"></ol>
 <section id="asset-card" hidden tabindex="-1" aria-labelledby="asset-title">
-<h3 id="asset-title">NFT de laboratorio comprobado</h3>
-<p>En la prueba original, la cuarta firma registró el embotellado y acuñó el NFT de Metaplex Core en la misma transacción.</p>
-<dl><dt>Dirección del activo local</dt><dd><code id="asset"></code></dd><dt>Firma local de embotellado y acuñación</dt><dd><code id="mint-signature"></code></dd></dl>
+<h3 id="asset-title">Verified lab NFT</h3>
+<p>In the original test, the fourth signature recorded bottling and minted the Metaplex Core NFT in the same transaction.</p>
+<dl><dt>Local asset address</dt><dd><code id="asset"></code></dd><dt>Local bottling and mint signature</dt><dd><code id="mint-signature"></code></dd></dl>
 </section>
-<details><summary>Ver huella SHA-256 y JSON original</summary>
-<p>Esta huella se calculó sobre el archivo exacto de la prueba. Comprueba que los datos no cambiaron; no certifica el vino físico.</p>
-<code id="digest"></code><pre id="raw" tabindex="0" aria-label="Contenido JSON original"></pre>
+<details><summary>View SHA-256 hash and original JSON</summary>
+<p>This hash was computed from the exact test file. It verifies that the data has not changed; it does not certify the physical wine.</p>
+<code id="digest"></code><pre id="raw" tabindex="0" aria-label="Original JSON contents"></pre>
 </details>
-<div class="actions"><a href="../nft/lab/production-metadata.json" download="terrua-0401-metadata-local.json">Descargar metadata</a><a href="../nft/lab/production-receipt.json" download="terrua-0401-comprobante-local.json">Descargar comprobante</a></div>
+<div class="actions"><a href="../nft/lab/production-metadata.json" download="terrua-0401-metadata-local.json">Download metadata</a><a href="../nft/lab/production-receipt.json" download="terrua-0401-comprobante-local.json">Download receipt</a></div>
 </article>
 </section>
-<section aria-labelledby="walk-title"><h2 id="walk-title">Recorre las firmas</h2>
-<p id="status" role="status">Comprobando el recibo y el JSON…</p>
-<ol id="stages" aria-label="Cuatro firmas de prueba"></ol>
-<div class="actions"><button id="next" type="button" disabled>Empezar recorrido</button><button id="reset" type="button" hidden>Reiniciar</button></div>
+<section aria-labelledby="walk-title"><h2 id="walk-title">Explore the signatures</h2>
+<p id="status" role="status">Checking the receipt and JSON…</p>
+<ol id="stages" aria-label="Four test signatures"></ol>
+<div class="actions"><button id="next" type="button" disabled>Start walkthrough</button><button id="reset" type="button" hidden>Restart</button></div>
 
 </section>
 </div>
-<footer><a href="/prueba/">Ver la otra ejecución local</a><a href="https://github.com/DNO8/Terrua">Código en GitHub</a></footer>
+<footer><a href="/prueba/">View the other local test</a><a href="https://github.com/DNO8/Terrua">Code on GitHub</a></footer>
 </main></body></html>

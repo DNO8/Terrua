@@ -1,0 +1,26 @@
+.locale-toggle {
+  appearance: none;
+  flex: 0 0 auto;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  background: transparent;
+  padding: .4rem .62rem;
+  line-height: 1;
+  font: inherit;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  cursor: pointer;
+}
+.locale-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.locale-toggle:hover { opacity: .8; }
+@media(max-width: 520px) {
+  .top .locale-toggle { margin-inline-start: auto; }
+  main > header:has(.locale-toggle) { flex-wrap: wrap; }
+}
+.locale-toggle { min-height: 44px; min-width: 44px; }
+.top { gap: .65rem; }
+@media(max-width: 380px) {
+  .top .chip { font-size: .68rem; padding-inline: .5rem; white-space: normal; text-align: center; }
+}

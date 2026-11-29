@@ -1,47 +1,50 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#2b1725">
-<meta name="description" content="Terruá: del sello en una botella a un registro de origen consultable en Solana.">
-<title>Terruá / Pasaporte de origen</title>
+<meta name="description" content="Terruá: from the seal on a wine bottle to a verifiable record of origin on Solana.">
+<title>Terruá / Origin Passport</title>
   <script type="module" crossorigin src="/assets/index-DIRDdLNL.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-BDYLv_K5.css">
   <link rel="stylesheet" href="/assets/passport-ux.css">
+<link rel="stylesheet" href="/assets/locale.css">
+<script defer src="/assets/locale.js"></script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="./" aria-label="Terruá inicio">Terruá<span>∙</span></a>
-  <nav aria-label="Secciones"><a href="#pasaporte">Pasaporte</a><a href="#verificar">Verificar</a><a href="#faq">FAQ</a></nav>
-  <a class="chip" href="#faq">Preguntas frecuentes</a>
+  <a class="brand" href="./" aria-label="Terruá home">Terruá<span>∙</span></a>
+  <nav aria-label="Sections"><a href="#pasaporte">Passport</a><a href="#verificar">Verify</a><a href="#faq">FAQ</a></nav>
+  <a class="chip" href="#faq">Frequently asked questions</a>
+  <button class="locale-toggle" type="button" aria-label="Cambiar a español" lang="es" data-locale-toggle>ES</button>
 </header>
 <main>
   <section class="hero-grid" aria-labelledby="hero-title">
     <div id="hero-slats" aria-hidden="true"><div class="hero-shader"></div></div>
     <div class="hero">
-      <p class="eyebrow"><span></span> PASAPORTE DE ORIGEN</p>
-      <h1 id="hero-title">Cada botella<br>tiene <em>historia.</em></h1>
-      <p class="lead">Del viñedo a la botella. Explora cómo se registra el origen de un vino y pruébalo con la botella 0401.</p>
-      <div class="cta"><a class="primary" href="#pasaporte">Explorar la demo <span aria-hidden="true">↗</span></a><a class="quiet" href="#verificar">Comprobar la 0401 <span aria-hidden="true">↓</span></a></div>
-      <div class="edition"><div><small>LOTE DE DEMOSTRACIÓN</small><strong>Origen 1.200</strong></div><div><small>IDENTIFICADOR DE EJEMPLO</small><strong>Botella <span>0401</span></strong></div></div>
+      <p class="eyebrow"><span></span> ORIGIN PASSPORT</p>
+      <h1 id="hero-title">Every bottle<br>has a <em>story.</em></h1>
+      <p class="lead">From vineyard to bottle. See how a wine’s origin is recorded and try it with bottle 0401.</p>
+      <div class="cta"><a class="primary" href="#pasaporte">Explore the demo <span aria-hidden="true">↗</span></a><a class="quiet" href="#verificar">Verify bottle 0401 <span aria-hidden="true">↓</span></a></div>
+      <div class="edition"><div><small>DEMO LOT</small><strong>Origen 1.200</strong></div><div><small>SAMPLE SERIAL</small><strong>Bottle <span>0401</span></strong></div></div>
     </div>
-    <button type="button" id="hero-motion" hidden>Pausar animación</button>
+    <button type="button" id="hero-motion" hidden>Pause animation</button>
   </section>
   <section class="passport" id="pasaporte" aria-labelledby="passport-title">
     <header class="passport-head">
       <div>
-        <p class="eyebrow"><span></span> PASAPORTE DE MUESTRA</p>
-        <h2 id="passport-title">La historia de la <em>0401.</em></h2>
-        <p>Elige una etapa para seguir la historia y ver la botella desde otro ángulo.</p>
+        <p class="eyebrow"><span></span> SAMPLE PASSPORT</p>
+        <h2 id="passport-title">The story of bottle <em>0401.</em></h2>
+        <p>Choose a stage to follow the story and see the bottle from another angle.</p>
       </div>
-      <span class="passport-proof" id="nft-status">PRUEBA LOCAL · 4 ETAPAS</span>
+      <span class="passport-proof" id="nft-status">LOCAL TEST · 4 STAGES</span>
     </header>
     <div class="passport-grid">
     <figure class="stage" id="botella" aria-labelledby="stage-title">
-      <div class="stage-top"><span id="stage-title">LA BOTELLA · VISTA 3D</span><span>ORIGEN &nbsp;·&nbsp; MUESTRA</span></div>
+      <div class="stage-top"><span id="stage-title">THE BOTTLE · 3D VIEW</span><span>ORIGIN &nbsp;·&nbsp; SAMPLE</span></div>
       <div class="stage-image">
-        <svg hidden id="bottle-diagram" viewBox="0 0 340 480" aria-label="Ilustración de una botella con sello, serie y QR" role="img">
+        <svg hidden id="bottle-diagram" viewBox="0 0 340 480" aria-label="Illustration of a bottle with a seal, serial number and QR code" role="img">
           <defs>
             <linearGradient id="glass"><stop stop-color="#170e14"/><stop offset=".15" stop-color="#40212d"/><stop offset=".32" stop-color="#6f3044"/><stop offset=".48" stop-color="#371826"/><stop offset=".83" stop-color="#200f19"/><stop offset="1" stop-color="#0c080d"/></linearGradient>
             <linearGradient id="foil"><stop stop-color="#351020"/><stop offset=".45" stop-color="#ab5969"/><stop offset="1" stop-color="#361624"/></linearGradient>
@@ -62,102 +65,102 @@
             <path d="M203 83H250l20-22h41"/><path d="M163 331h-44l-19-20H39"/><path d="M207 368h64l17 19h26"/>
           </g>
         </svg>
-        <div class="hotspots" hidden role="group" aria-label="Partes de la botella">
-          <button class="pin pin-a" type="button" data-part="sello" aria-pressed="false" aria-label="1. Sello">01</button>
-          <button class="pin pin-b" type="button" data-part="qr" aria-pressed="true" aria-label="2. Etiqueta QR">02</button>
-          <button class="pin pin-c" type="button" data-part="serie" aria-pressed="false" aria-label="3. Número de serie">03</button>
+        <div class="hotspots" hidden role="group" aria-label="Bottle details">
+          <button class="pin pin-a" type="button" data-part="sello" aria-pressed="false" aria-label="1. Seal">01</button>
+          <button class="pin pin-b" type="button" data-part="qr" aria-pressed="true" aria-label="2. QR label">02</button>
+          <button class="pin pin-c" type="button" data-part="serie" aria-pressed="false" aria-label="3. Serial number">03</button>
         </div>
         <div id="viewer" hidden></div>
         <div id="local-viewer" hidden>
-          <canvas id="local-bottle" tabindex="0" width="340" height="400" aria-label="Botella Terruá 3D de referencia. Gira con las flechas izquierda y derecha o arrastrando." role="img"></canvas>
-          <div class="rotation-controls" role="group" aria-label="Girar botella de referencia">
-            <button type="button" class="outline" id="rotate-left">Girar a la izquierda</button>
-            <button type="button" class="outline" id="rotate-right">Girar a la derecha</button>
+          <canvas id="local-bottle" tabindex="0" width="340" height="400" aria-label="Terruá 3D reference bottle. Rotate using the left and right arrow keys or by dragging." role="img"></canvas>
+          <div class="rotation-controls" role="group" aria-label="Rotate reference bottle">
+            <button type="button" class="outline" id="rotate-left">Rotate left</button>
+            <button type="button" class="outline" id="rotate-right">Rotate right</button>
           </div>
         </div>
       </div>
       <figcaption class="stage-caption">
-        <div class="part-info" aria-live="polite"><strong id="part-title">Serie 0401</strong><p id="part-text">El número de la botella va al frente.</p></div>
+        <div class="part-info" aria-live="polite"><strong id="part-title">Serial 0401</strong><p id="part-text">The bottle’s serial number goes on the front.</p></div>
       </figcaption>
       <details class="bottle-tools">
-        <summary>Etiqueta, QR y sello</summary>
-        <button id="show-model" class="outline" type="button" aria-pressed="false" aria-controls="viewer bottle-diagram local-viewer">Ver esquema de etiqueta</button>
-      <div class="native-parts" id="native-parts" role="group" aria-label="Caras de la botella" hidden>
-        <button type="button" id="native-front" class="outline">Frente · 0401</button>
-        <button type="button" id="native-back" class="outline">Dorso · QR</button>
-        <button type="button" id="native-seal" class="outline">Sello de la cápsula</button>
+        <summary>Label, QR code and seal</summary>
+        <button id="show-model" class="outline" type="button" aria-pressed="false" aria-controls="viewer bottle-diagram local-viewer">View label diagram</button>
+      <div class="native-parts" id="native-parts" role="group" aria-label="Bottle views" hidden>
+        <button type="button" id="native-front" class="outline">Front · 0401</button>
+        <button type="button" id="native-back" class="outline">Back · QR</button>
+        <button type="button" id="native-seal" class="outline">Capsule seal</button>
       </div>
       <details class="model-code" id="model-code">
-        <summary>Ver QR de la 0401</summary>
-        <p>Escanea para abrir el verificador.</p>
-        <img id="bottle-verify-qr" width="180" height="180" alt="QR de acceso al verificador de la botella 0401">
-        <p><a id="bottle-verify-link" href="?b=0401#verificar">Abrir el verificador de la botella 0401</a></p>
+        <summary>Show the QR code for bottle 0401</summary>
+        <p>Scan to open the verifier.</p>
+        <img id="bottle-verify-qr" width="180" height="180" alt="QR code for the bottle 0401 verifier">
+        <p><a id="bottle-verify-link" href="?b=0401#verificar">Open the verifier for bottle 0401</a></p>
       </details>
       </details>
-      <p class="viewer-help"><span id="viewer-instructions">Arrastra para girar la botella. También puedes pasar al esquema.</span> <a href="https://sketchfab.com/3d-models/wine-bottle-792dbf6bfa35449ea6b5b8dc6c090825" target="_blank" rel="noopener noreferrer">Abrir modelo en Sketchfab.</a></p>
-      <p class="credit">Modelo 3D: <a href="https://sketchfab.com/3d-models/wine-bottle-792dbf6bfa35449ea6b5b8dc6c090825" target="_blank" rel="noopener noreferrer">Wine Bottle</a> de <a href="https://sketchfab.com/foon." target="_blank" rel="noopener noreferrer">Sean Thomas</a>, Sketchfab, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Texturas optimizadas y marcadores añadidos por Terruá.</p>
+      <p class="viewer-help"><span id="viewer-instructions">Drag to rotate the bottle. You can also switch to the diagram.</span> <a href="https://sketchfab.com/3d-models/wine-bottle-792dbf6bfa35449ea6b5b8dc6c090825" target="_blank" rel="noopener noreferrer">Open model on Sketchfab.</a></p>
+      <p class="credit">3D model: <a href="https://sketchfab.com/3d-models/wine-bottle-792dbf6bfa35449ea6b5b8dc6c090825" target="_blank" rel="noopener noreferrer">Wine Bottle</a> by <a href="https://sketchfab.com/foon." target="_blank" rel="noopener noreferrer">Sean Thomas</a>, Sketchfab, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Terruá optimized the textures and added the markers.</p>
     </figure>
       <div class="passport-content">
-        <div class="passport-facts"><div><small>ORIGEN DE MUESTRA</small><strong>Valle del Maipo</strong></div><div><small>COSECHA</small><strong>2025</strong></div></div>
-        <h3>De la vendimia a la emisión</h3>
-        <ol id="nft-stages" class="nft-stages" aria-label="Etapas de producción"></ol>
+        <div class="passport-facts"><div><small>SAMPLE ORIGIN</small><strong>Maipo Valley</strong></div><div><small>VINTAGE</small><strong>2025</strong></div></div>
+        <h3>From harvest to mint</h3>
+        <ol id="nft-stages" class="nft-stages" aria-label="Production stages"></ol>
         <div class="nft-stage-detail" id="nft-stage-detail" aria-live="polite"></div>
-        <p id="walk-progress" class="passport-progress"></p><div class="walk-actions" id="walk-actions" hidden><button class="soft" id="walk-back" type="button">Anterior</button><button class="soft" id="walk-next" type="button">Siguiente</button></div>
-        <div class="passport-actions"><a href="/acunar/" class="primary">Ver NFT y metadata</a><a href="#verificar" class="passport-secondary" id="nft-verify">Comprobar la botella</a></div>
+        <p id="walk-progress" class="passport-progress"></p><div class="walk-actions" id="walk-actions" hidden><button class="soft" id="walk-back" type="button">Back</button><button class="soft" id="walk-next" type="button">Next</button></div>
+        <div class="passport-actions"><a href="/acunar/" class="primary">View NFT and metadata</a><a href="#verificar" class="passport-secondary" id="nft-verify">Verify the bottle</a></div>
 
       </div>
     </div>
   </section>
   <section class="card" id="verificar" aria-labelledby="verify-title">
-    <p class="eyebrow"><span></span> CONSULTA SIN BILLETERA</p>
-    <h2 id="verify-title">Verificar una botella</h2>
-    <p>Prueba con la botella 0401 del lote de muestra.</p>
+    <p class="eyebrow"><span></span> NO WALLET REQUIRED</p>
+    <h2 id="verify-title">Verify a bottle</h2>
+    <p>Try bottle 0401 from the sample lot.</p>
     <form id="verify">
-      <label for="serial">Número de botella</label>
-      <div class="row"><input id="serial" name="serial" inputmode="numeric" maxlength="4" value="0401" required pattern="[0-9]{1,4}"><button id="verify-button">Comprobar 0401</button></div>
+      <label for="serial">Bottle number</label>
+      <div class="row"><input id="serial" name="serial" inputmode="numeric" maxlength="4" value="0401" required pattern="[0-9]{1,4}"><button id="verify-button">Verify 0401</button></div>
     </form>
     <div id="result" role="status" aria-live="polite"></div>
-    <p class="note" id="verify-mode">Modo demo · Sin conexión a Devnet</p>
+    <p class="note" id="verify-mode">Demo mode · Not connected to Devnet</p>
   </section>
   <details class="card" id="issuer" hidden>
-    <summary>Herramientas del emisor</summary>
-    <p>Solo la billetera autorizada puede registrar el lote, emitir o retirar una botella de demostración.</p>
+    <summary>Issuer tools</summary>
+    <p>Only the authorized wallet can register the lot, issue a demo bottle or revoke it.</p>
     <div class="row actions">
-      <button type="button" id="connect">Conectar Phantom</button>
-      <button type="button" id="create" disabled>Registrar lote</button>
-      <button type="button" id="issue" disabled>Emitir botella</button>
-      <button type="button" id="withdraw" disabled>Retirar botella</button>
+      <button type="button" id="connect">Connect Phantom</button>
+      <button type="button" id="create" disabled>Register lot</button>
+      <button type="button" id="issue" disabled>Issue bottle</button>
+      <button type="button" id="withdraw" disabled>Revoke bottle</button>
     </div>
     <div id="issuer-result" role="status" aria-live="polite"></div>
-    <div id="share" hidden><img id="qr" width="180" height="180" alt="QR que abre el verificador de esta botella"><p><a id="label-url">Abrir verificador</a></p></div>
+    <div id="share" hidden><img id="qr" width="180" height="180" alt="QR code for this bottle’s verifier"><p><a id="label-url">Open verifier</a></p></div>
   </details>
   <section class="card" aria-labelledby="deployment-title">
     <p class="eyebrow"><span></span> SOLANA DEVNET</p>
-    <h2 id="deployment-title">Programa Terruá desplegado</h2>
-    <p>El programa Rust está desplegado en Devnet. Este portal no firma transacciones: la emisión y las cuatro firmas de la botella 0401 se muestran como evidencia de una prueba local en LiteSVM.</p>
-    <div class="passport-actions"><a class="outline" href="https://explorer.solana.com/address/6bsL2bmrcNbschx8fHaYVmC2tQot5VeqEgHrkgBMX5bc?cluster=devnet">Ver programa en Solana Explorer</a> <a class="outline" href="https://explorer.solana.com/tx/4Wcoi5164rbEQhUtixkwF9ztsCyGDeXuwJMTCqq4gbyFCPeY5zSXbZuxSo44jTTyttyuPr67Ck5TzC5kTAgenzzc?cluster=devnet">Ver transacción de despliegue</a></div>
+    <h2 id="deployment-title">Terruá program deployed</h2>
+    <p>The Rust program is deployed on Devnet. This page does not sign transactions. The issuance and four signatures for bottle 0401 are evidence from a local LiteSVM test.</p>
+    <div class="passport-actions"><a class="outline" href="https://explorer.solana.com/address/6bsL2bmrcNbschx8fHaYVmC2tQot5VeqEgHrkgBMX5bc?cluster=devnet">View program in Solana Explorer</a> <a class="outline" href="https://explorer.solana.com/tx/4Wcoi5164rbEQhUtixkwF9ztsCyGDeXuwJMTCqq4gbyFCPeY5zSXbZuxSo44jTTyttyuPr67Ck5TzC5kTAgenzzc?cluster=devnet">View deployment transaction</a></div>
   </section>
   <section class="card faq" id="faq" aria-labelledby="faq-title">
-    <p class="eyebrow"><span></span> SOBRE EL PASAPORTE</p>
-    <h2 id="faq-title">Preguntas frecuentes</h2>
-    <details class="faq-item"><summary>¿Qué puedo probar hoy?</summary><p>Explora la botella, abre su QR y comprueba que la ficha de la 0401 coincide con el recibo de la prueba local. Los datos son ficticios. Esta vista no confirma una emisión en Devnet.</p></details>
-    <details class="faq-item"><summary>¿Quién firma cada etapa?</summary><p>En la prueba local, Vendimia, Fermentación, Crianza y Embotellado firman con billeteras distintas. La última transacción registra el embotellado y crea el NFT. La firma identifica la billetera autorizada, no a una persona ni la veracidad de lo declarado.</p></details>
-    <details class="faq-item"><summary>¿Qué guarda el NFT y para qué sirve Metaplex?</summary><p>La ficha incluye lote, serie y etapas de producción. El diseño vincula el NFT con la botella y registra una huella digital para detectar cambios en la ficha. Metaplex Core da al NFT un formato que otras herramientas compatibles pueden leer.</p></details>
-    <details class="faq-item"><summary>¿El QR garantiza que el vino sea auténtico?</summary><p>No. El QR puede copiarse: solo abre el registro. La serie va al frente y el QR al dorso. Un código oculto bajo la cápsula podría añadir otra comprobación después de abrirla, pero no está implementado. El NFT tampoco acredita propiedad de la botella física.</p></details>
-    <details class="faq-item"><summary>¿De dónde vienen los recursos visuales?</summary><p>«Wine Bottle», de Sean Thomas, se usa bajo CC BY 4.0. Terruá optimizó las texturas y añadió los marcadores. Fondo <a href="https://reactbits.dev/backgrounds/micro-slats">Micro Slats</a> de React Bits (<a href="/credits/react-bits-license.txt">licencia</a>).</p></details>
-    <details class="faq-item"><summary>¿Necesito una billetera para consultar?</summary><p>No. Puedes abrir la demostración, el QR y los comprobantes de laboratorio sin iniciar sesión. La firma de nuevas transacciones no está habilitada en esta edición pública.</p></details>
+    <p class="eyebrow"><span></span> ABOUT THE PASSPORT</p>
+    <h2 id="faq-title">Frequently asked questions</h2>
+    <details class="faq-item"><summary>What can I try?</summary><p>Explore the bottle, open its QR code and check that the metadata for bottle 0401 matches the local test receipt. The sample data is fictional. This view does not confirm minting on Devnet.</p></details>
+    <details class="faq-item"><summary>Who signs at each stage?</summary><p>In the local test, harvest, fermentation, aging and bottling each use a distinct wallet. The final transaction records bottling and mints the NFT. A signature identifies the authorized wallet, not a person, and does not prove that a claim is true.</p></details>
+    <details class="faq-item"><summary>What does the NFT record, and what does Metaplex do?</summary><p>The metadata includes the lot, serial number and production stages. The passport links the NFT to the bottle and records a hash to detect changes to the metadata. Metaplex Core lets compatible tools read the NFT.</p></details>
+    <details class="faq-item"><summary>Does the QR code prove the wine is authentic?</summary><p>No. The QR code can be copied and only opens the record. The serial number goes on the front, and the QR code on the back. A hidden code under the capsule could add a check after opening, but it is not implemented. The NFT does not prove ownership of the physical bottle.</p></details>
+    <details class="faq-item"><summary>Where do the visuals come from?</summary><p>“Wine Bottle” by Sean Thomas is used under CC BY 4.0. Terruá optimized the textures and added the markers. Background: <a href="https://reactbits.dev/backgrounds/micro-slats">Micro Slats</a> by React Bits (<a href="/credits/react-bits-license.txt">license</a>).</p></details>
+    <details class="faq-item"><summary>Do I need a wallet to verify a bottle?</summary><p>No. You can open the demo, use the QR code, and view the lab receipts without signing in. Signing new transactions is not enabled in this public edition.</p></details>
         <details class="faq-item">
-          <summary>¿Puedo revisar las firmas y el archivo original?</summary>
-          <p>Cada etapa muestra su billetera y firma al abrir «Ver firma». Aquí puedes comparar la ficha original con el recibo de laboratorio. No son transacciones de Devnet.</p>
+          <summary>Can I see the signatures and the original file?</summary>
+          <p>Each stage shows its wallet and signature when you select “View signature.” Here you can compare the original metadata with the lab receipt. These are not Devnet transactions.</p>
           <div class="lab-actions">
-            <button type="button" class="soft" id="verify-lab">Comparar la huella del JSON</button>
-            <a href="/nft/lab/production-receipt.json">Recibo local</a>
-            <a href="/nft/lab/production-metadata.json">JSON de laboratorio</a>
+            <button type="button" class="soft" id="verify-lab">Verify the JSON hash</button>
+            <a href="/nft/lab/production-receipt.json">Local receipt</a>
+            <a href="/nft/lab/production-metadata.json">Lab JSON</a>
           </div>
           <p id="lab-result" role="status" aria-live="polite"></p>
         </details>
   </section>
 </main>
-<footer><strong>Terruá.</strong><span>Prototipo de trazabilidad · Lote ficticio · Sin venta ni transferencia de activos</span></footer>
+<footer><strong>Terruá.</strong><span>Traceability prototype · Fictional lot · No sale or transfer of assets</span></footer>
 </body>
 </html>
