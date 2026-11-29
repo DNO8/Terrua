@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terruá · Recorrido de acuñación</title>
+<link rel="stylesheet" href="../prueba/prueba.css"><link rel="stylesheet" href="./mint.css">
+<script src="./mint.mjs" type="module"></script>
+</head>
+<body><main>
+<header><a href="/#pasaporte">← Volver a Terruá</a><span>Botella 0401 · Origen 1.200</span></header>
+<p class="eyebrow">PASAPORTE DE ORIGEN</p>
+<h1>De la botella al NFT</h1>
+<p class="intro">Sigue cuatro firmas de producción y comprueba qué datos quedan vinculados al pasaporte al acuñarlo.</p>
+<p class="notice"><strong>Modo laboratorio.</strong> El recorrido reproduce una prueba ejecutada en LiteSVM. No firma ni acuña otra vez y no requiere billetera. El <a href="https://explorer.solana.com/address/6bsL2bmrcNbschx8fHaYVmC2tQot5VeqEgHrkgBMX5bc?cluster=devnet">programa de Terruá está en Devnet</a>; este NFT se creó localmente.</p>
+<div class="mint-grid">
+<section aria-labelledby="metadata-title"><h2 id="metadata-title">NFT y metadata</h2>
+<article class="info" id="metadata" hidden>
+<figure class="nft-art"><img src="../nft/0401.svg" width="500" height="500" alt="Ilustración del pasaporte de la botella 0401"><figcaption>Ilustración de la 0401. El JSON original conserva la URL de laboratorio.</figcaption></figure>
+<p class="tag">✓ El SHA-256 coincide con el comprobante</p>
+<h3 id="nft-name"></h3><p id="nft-description"></p>
+<dl id="traits"></dl>
+<h4>Etapas registradas</h4><ol id="dates"></ol>
+<section id="asset-card" hidden tabindex="-1" aria-labelledby="asset-title">
+<h3 id="asset-title">NFT de laboratorio comprobado</h3>
+<p>En la prueba original, la cuarta firma registró el embotellado y acuñó el NFT de Metaplex Core en la misma transacción.</p>
+<dl><dt>Dirección del activo local</dt><dd><code id="asset"></code></dd><dt>Firma local de embotellado y acuñación</dt><dd><code id="mint-signature"></code></dd></dl>
+</section>
+<details><summary>Ver huella SHA-256 y JSON original</summary>
+<p>Esta huella se calculó sobre el archivo exacto de la prueba. Comprueba que los datos no cambiaron; no certifica el vino físico.</p>
+<code id="digest"></code><pre id="raw" tabindex="0" aria-label="Contenido JSON original"></pre>
+</details>
+<div class="actions"><a href="../nft/lab/production-metadata.json" download="terrua-0401-metadata-local.json">Descargar metadata</a><a href="../nft/lab/production-receipt.json" download="terrua-0401-comprobante-local.json">Descargar comprobante</a></div>
+</article>
+</section>
+<section aria-labelledby="walk-title"><h2 id="walk-title">Recorre las firmas</h2>
+<p id="status" role="status">Comprobando el recibo y el JSON…</p>
+<ol id="stages" aria-label="Cuatro firmas de prueba"></ol>
+<div class="actions"><button id="next" type="button" disabled>Empezar recorrido</button><button id="reset" type="button" hidden>Reiniciar</button></div>
+
+</section>
+</div>
+<footer><a href="/prueba/">Ver la otra ejecución local</a><a href="https://github.com/DNO8/Terrua">Código en GitHub</a></footer>
+</main></body></html>

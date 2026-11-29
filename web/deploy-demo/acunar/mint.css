@@ -1,0 +1,18 @@
+main{width:min(100% - 2rem,70rem)}
+.eyebrow{font-size:.77rem;letter-spacing:.16em;color:var(--wine);margin:2rem 0 0;font-weight:700}
+h1{margin:.22em 0 .3em}h2{margin:0 0 .7rem}h3{font:500 1.4rem/1.15 Georgia,serif;margin:.5rem 0}h4{margin:1rem 0 .45rem}
+.mint-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,4vw,2.7rem);margin-top:1.8rem;align-items:start}
+.info,#asset-card{border:1px solid var(--line);background:#fffaf5;border-radius:.8rem;padding:1rem 1.2rem}
+#asset-card{margin-top:1rem}#asset-card:focus{outline:2px solid var(--wine);outline-offset:3px}
+#status{margin:.2rem 0;font-size:.94rem;color:#563648}.tag{color:#315643;font-size:.84rem;font-weight:700}
+#stages li{padding:.65rem .95rem}.stage-state{font-size:.82rem;color:#6a4e59;margin-left:.5rem}.done{border-color:#a4b3a5}
+#traits{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.35rem 1rem}#traits dd{margin:0}
+#dates{display:block;padding-left:1.3rem;list-style:decimal}#dates li{background:none;border:0;margin:.15rem 0;padding:0;font-size:.94rem}
+details{border-top:1px solid var(--line);padding:.75rem 0;margin-top:1rem}
+summary{cursor:pointer;font-weight:650;color:var(--wine);min-height:32px}
+pre{font-size:.8rem;background:#f1e8df;padding:.8rem;max-height:17rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.actions a,footer a{padding:.45rem 0}footer{padding-top:.9rem;border-top:1px solid var(--line);margin-top:1.8rem}
+@media(max-width:710px){.mint-grid{grid-template-columns:minmax(0,1fr)} #stages li{padding:.65rem .75rem}.actions button{flex:1}}
+
+.nft-art{margin:0 0 .75rem}.nft-art img{display:block;width:min(100%,14rem);height:auto;aspect-ratio:1;border-radius:.6rem}.nft-art figcaption{font-size:.79rem;color:#6a4e59;margin-top:.35rem}
+
