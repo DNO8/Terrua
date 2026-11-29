@@ -8,6 +8,7 @@
 <title>Terruá / Pasaporte de origen</title>
   <script type="module" crossorigin src="/assets/index-DIRDdLNL.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-BDYLv_K5.css">
+  <link rel="stylesheet" href="/assets/passport-ux.css">
 </head>
 <body>
 <header class="top">
@@ -77,8 +78,10 @@
       </div>
       <figcaption class="stage-caption">
         <div class="part-info" aria-live="polite"><strong id="part-title">Serie 0401</strong><p id="part-text">El número de la botella va al frente.</p></div>
-        <button id="show-model" class="outline" type="button" aria-pressed="false" aria-controls="viewer bottle-diagram local-viewer">Ver esquema de etiqueta</button>
       </figcaption>
+      <details class="bottle-tools">
+        <summary>Etiqueta, QR y sello</summary>
+        <button id="show-model" class="outline" type="button" aria-pressed="false" aria-controls="viewer bottle-diagram local-viewer">Ver esquema de etiqueta</button>
       <div class="native-parts" id="native-parts" role="group" aria-label="Caras de la botella" hidden>
         <button type="button" id="native-front" class="outline">Frente · 0401</button>
         <button type="button" id="native-back" class="outline">Dorso · QR</button>
@@ -90,6 +93,7 @@
         <img id="bottle-verify-qr" width="180" height="180" alt="QR de acceso al verificador de la botella 0401">
         <p><a id="bottle-verify-link" href="?b=0401#verificar">Abrir el verificador de la botella 0401</a></p>
       </details>
+      </details>
       <p class="viewer-help"><span id="viewer-instructions">Arrastra para girar la botella. También puedes pasar al esquema.</span> <a href="https://sketchfab.com/3d-models/wine-bottle-792dbf6bfa35449ea6b5b8dc6c090825" target="_blank" rel="noopener noreferrer">Abrir modelo en Sketchfab.</a></p>
       <p class="credit">Modelo 3D: <a href="https://sketchfab.com/3d-models/wine-bottle-792dbf6bfa35449ea6b5b8dc6c090825" target="_blank" rel="noopener noreferrer">Wine Bottle</a> de <a href="https://sketchfab.com/foon." target="_blank" rel="noopener noreferrer">Sean Thomas</a>, Sketchfab, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Texturas optimizadas y marcadores añadidos por Terruá.</p>
     </figure>
@@ -98,8 +102,8 @@
         <h3>De la vendimia a la emisión</h3>
         <ol id="nft-stages" class="nft-stages" aria-label="Etapas de producción"></ol>
         <div class="nft-stage-detail" id="nft-stage-detail" aria-live="polite"></div>
-        <div class="walk-actions" id="walk-actions" hidden><button class="soft" id="walk-back" type="button">Anterior</button><span id="walk-progress" aria-live="polite"></span><button class="soft" id="walk-next" type="button">Siguiente</button></div>
-        <div class="passport-actions"><a href="#verificar" class="primary" id="nft-verify">Comprobar botella 0401</a> <a href="/acunar/" class="outline">Probar acuñación y ver metadata</a></div>
+        <p id="walk-progress" class="passport-progress"></p><div class="walk-actions" id="walk-actions" hidden><button class="soft" id="walk-back" type="button">Anterior</button><button class="soft" id="walk-next" type="button">Siguiente</button></div>
+        <div class="passport-actions"><a href="/acunar/" class="primary">Ver NFT y metadata</a><a href="#verificar" class="passport-secondary" id="nft-verify">Comprobar la botella</a></div>
 
       </div>
     </div>

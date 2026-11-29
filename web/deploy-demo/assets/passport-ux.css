@@ -1,0 +1,11 @@
+/* Preserva hero y visor; una decisión principal al terminar el recorrido. */
+#pasaporte #walk-actions{display:none!important}
+#pasaporte .passport-actions{align-items:center;gap:.6rem 1rem}
+#pasaporte .passport-secondary{background:transparent;border:0;border-radius:.15rem;text-decoration:underline;text-underline-offset:.2em;padding:.65rem 0;color:#632740;font-weight:600}
+#pasaporte .passport-progress{margin:.6rem 0 0;color:#6a4b57;font-size:.85rem}
+#pasaporte #nft-stages button{padding:.55rem .7rem;font-size:.9rem;min-height:44px}
+#pasaporte .bottle-tools{margin-top:.55rem;border-top:1px solid #cdbbac;padding:.6rem 0}
+#pasaporte .bottle-tools>summary{cursor:pointer;font-weight:650;text-underline-offset:.18em;padding:.3rem 0;min-height:36px}
+#pasaporte .bottle-tools #show-model{margin:.3rem 0}
+#pasaporte .bottle-tools .native-parts{margin-top:.35rem}
+@media(max-width:580px){#pasaporte .passport-actions .primary{width:100%;text-align:center}#pasaporte .passport-actions{gap:.3rem}}
